@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K.G.G — Sign Up / Sign In</title>
+<style>
+  :root{
+    --bg:#0b1020;--card:#141b33;--card-2:#1b2445;
+    --accent:#f5b301;--accent-2:#ffd75e;--text:#eef2ff;--muted:#9aa4c7;
+    --danger:#ff5c7a;--success:#3ddc97;--border:rgba(255,255,255,0.08);
+    --radius:16px;--font:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--font);
+    background:radial-gradient(circle at 20% 0%,#1b2445 0%,#0b1020 55%) fixed;
+    color:var(--text);min-height:100vh;display:flex;
+    align-items:flex-start;justify-content:center;padding:28px 16px 40px;
+  }
+  .app{
+    width:100%;max-width:460px;
+    background:linear-gradient(180deg,var(--card) 0%,var(--card-2) 100%);
+    border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:0 25px 60px rgba(0,0,0,.45);overflow:hidden;
+    animation:fadeIn .5s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .top-back{display:flex;align-items:center;gap:8px;padding:14px 22px 0;font-size:13px;color:var(--muted)}
+  .top-back a{color:var(--accent-2);text-decoration:none;font-weight:600}
+  .brand{text-align:center;padding:20px 24px 8px}
+  .logo{
+    width:64px;height:64px;margin:0 auto 12px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:20px;color:#0b1020;letter-spacing:1px;
+    box-shadow:0 8px 24px rgba(245,179,1,.35);
+  }
+  .brand h1{font-size:18px;font-weight:700;letter-spacing:.4px}
+  .brand p{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .tabs{
+    display:flex;margin:16px 24px 0;
+    background:rgba(255,255,255,.04);border-radius:12px;
+    padding:4px;border:1px solid var(--border);
+  }
+  .tabs button{
+    flex:1;padding:10px;border:none;background:transparent;
+    color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;
+    border-radius:9px;transition:.25s;font-family:var(--font);
+  }
+  .tabs button.active{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#0b1020;box-shadow:0 4px 14px rgba(245,179,1,.3);
+  }
+  .panel{padding:22px 24px 24px;display:none}
+  .panel.active{display:block;animation:fadeIn .3s ease}
+  .section-label{
+    display:flex;align-items:center;gap:10px;
+    margin:22px 0 14px;font-size:12px;font-weight:700;
+    letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-2);
+  }
+  .section-label::before,.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+  .section-label:first-child{margin-top:0}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.3px}
+  .field label .hint{font-weight:500;color:#5e6788;font-size:11.5px;margin-left:4px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 14px;border-radius:11px;
+    background:rgba(255,255,255,.05);border:1px solid var(--border);
+    color:var(--text);font-size:14.5px;font-family:var(--font);
+    transition:.2s;outline:none;
+  }
+  .field select{appearance:none;background-image:url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa4c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;cursor:pointer}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    border-color:var(--accent);background:rgba(245,179,1,.06);
+    box-shadow:0 0 0 3px rgba(245,179,1,.15);
+  }
+  .field input::placeholder{color:#5e6788}
+  .field select option{background:#141b33;color:var(--text)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:420px){.row{grid-template-columns:1fr}}
+  .btn{
+    width:100%;padding:14px;border:none;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#0b1020;font-weight:700;font-size:15px;cursor:pointer;
+    transition:.25s;font-family:var(--font);letter-spacing:.3px;margin-top:8px;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(245,179,1,.35)}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+  .msg{font-size:13px;margin-top:14px;padding:11px 14px;border-radius:10px;display:none;line-height:1.5}
+  .msg.show{display:block}
+  .msg.error{background:rgba(255,92,122,.12);color:var(--danger);border:1px solid rgba(255,92,122,.3)}
+  .msg.success{background:rgba(61,220,151,.12);color:var(--success);border:1px solid rgba(61,220,151,.3)}
+  .msg.info{background:rgba(245,179,1,.1);color:var(--accent-2);border:1px solid rgba(245,179,1,.28)}
+  .small-link{text-align:center;font-size:13px;color:var(--muted);margin-top:16px}
+  .small-link a{color:var(--accent-2);text-decoration:none;font-weight:600}
+  .status-screen{padding:36px 24px;text-align:center;display:none}
+  .status-screen.active{display:block;animation:fadeIn .4s ease}
+  .status-icon{
+    width:76px;height:76px;margin:0 auto 18px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:34px;
+  }
+  .status-icon.pending{background:rgba(245,179,1,.14);color:var(--accent-2);border:2px solid rgba(245,179,1,.35);animation:pulse 1.8s infinite}
+  .status-icon.approved{background:rgba(61,220,151,.14);color:var(--success);border:2px solid rgba(61,220,151,.35)}
+  .status-icon.rejected{background:rgba(255,92,122,.14);color:var(--danger);border:2px solid rgba(255,92,122,.35)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.35)}50%{box-shadow:0 0 0 14px rgba(245,179,1,0)}}
+  .status-screen h2{font-size:19px;margin-bottom:8px}
+  .status-screen p{font-size:13.5px;color:var(--muted);line-height:1.6;max-width:320px;margin:0 auto}
+  .status-screen .email-pill{
+    display:inline-block;margin-top:14px;padding:6px 14px;border-radius:20px;
+    background:rgba(255,255,255,.06);border:1px solid var(--border);
+    font-size:13px;color:var(--accent-2);font-weight:600;
+  }
+  .summary-box{
+    margin-top:18px;text-align:left;padding:14px 16px;border-radius:12px;
+    background:rgba(255,255,255,.04);border:1px solid var(--border);
+    font-size:13px;color:var(--muted);line-height:1.9;
+  }
+  .summary-box .rowline{display:flex;justify-content:space-between;gap:10px}
+  .summary-box .rowline strong{color:var(--accent-2);text-align:right;font-weight:600}
+  .footer-note{text-align:center;font-size:11.5px;color:#5e6788;padding:0 24px 20px;line-height:1.5}
+  .spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(11,16,32,.3);border-top-color:#0b1020;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+  .admin-overlay.open{display:flex}
+  .admin-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto}
+  .admin-box h3{font-size:17px;margin-bottom:14px;color:var(--accent-2)}
+  .admin-box .close{float:right;cursor:pointer;font-size:20px;color:var(--muted);border:none;background:none}
+  .admin-list{list-style:none;margin-top:14px;display:grid;gap:10px}
+  .admin-item{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px}
+  .admin-item .name{font-weight:700;color:var(--text);font-size:14px}
+  .admin-item .meta{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.6}
+  .admin-item .actions{display:flex;gap:8px;margin-top:10px}
+  .admin-item .actions button{padding:7px 14px;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font)}
+  .btn-approve{background:#3ddc97;color:#0b1020}
+  .btn-reject{background:#ff5c7a;color:#fff}
+  .admin-link{display:block;text-align:center;margin-top:6px;font-size:11px;color:#3a4266;text-decoration:none}
+  .admin-link:hover{color:var(--accent-2)}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="top-back"><a href="index.html">← Back to Home</a></div>
+
+  <div class="brand">
+    <div class="logo">KGG</div>
+    <h1>Koita Generation Group</h1>
+    <p>Membership Portal — Sign Up or Sign In</p>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="active" data-tab="signup">Sign Up</button>
+    <button data-tab="login">Sign In</button>
+  </div>
+
+  <!-- ============ SIGN UP ============ -->
+  <div class="panel active" id="panel-signup">
+    <form id="signupForm" novalidate>
+      <div class="section-label">Account Details</div>
+      <div class="field">
+        <label for="su-email">Email Address</label>
+        <input type="email" id="su-email" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="su-pass">Password</label>
+          <input type="password" id="su-pass" placeholder="Min 8 characters" required minlength="8" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="su-pass2">Confirm</label>
+          <input type="password" id="su-pass2" placeholder="Repeat password" required minlength="8" autocomplete="new-password">
+        </div>
+      </div>
+
+      <div class="section-label">Initiation Details</div>
+      <div class="row">
+        <div class="field">
+          <label for="su-year">Year of Initiation</label>
+          <select id="su-year" required>
+            <option value="">Select year…</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="su-location">Location <span class="hint">(where initiated)</span></label>
+          <input type="text" id="su-location" placeholder="e.g. Kericho Church" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="su-feeder">Who Fed / Cared for You <span class="hint">(during initiation)</span></label>
+        <input type="text" id="su-feeder" placeholder="e.g. Elder Daniel Kimutai" required>
+      </div>
+
+      <button type="submit" class="btn" id="signupBtn">Request Membership</button>
+      <div class="msg" id="signupMsg"></div>
+    </form>
+    <div class="small-link">Already a member? <a href="#" data-switch="login">Sign in</a></div>
+  </div>
+
+  <!-- ============ SIGN IN ============ -->
+  <div class="panel" id="panel-login">
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="li-email">Email Address</label>
+        <input type="email" id="li-email" placeholder="you@example.com" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="li-pass">Password</label>
+        <input type="password" id="li-pass" placeholder="Your password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn" id="loginBtn">Sign In</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+    <div class="small-link">New here? <a href="#" data-switch="signup">Create an account</a></div>
+  </div>
+
+  <!-- ============ STATUS SCREEN ============ -->
+  <div class="status-screen" id="statusScreen">
+    <div class="status-icon pending" id="statusIcon">⏳</div>
+    <h2 id="statusTitle">Awaiting Approval</h2>
+    <p id="statusText">
+      Your request and initiation details have been sent to the K.G.G admin team
+      on Telegram. You'll be able to sign in once an admin approves your account.
+    </p>
+    <div class="email-pill" id="statusEmail"></div>
+    <div class="summary-box" id="statusSummary" style="display:none"></div>
+    <button class="btn" id="statusAction">Check Status Again</button>
+    <div class="msg info show" style="margin-top:18px;text-align:left" id="statusHint">
+      💡 Approval is usually within a few minutes. Keep this page open and tap
+      <strong>Check Status Again</strong>.
+    </div>
+  </div>
+
+  <div class="footer-note">
+    © <span id="year"></span> Koita Generation Group (K.G.G) · Motto: TWAF
+    <a href="#" class="admin-link" id="adminLink">🔐 Admin</a>
+  </div>
+</div>
+
+<!-- ============ ADMIN MODAL ============ -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <button class="close" id="adminClose">✕</button>
+    <h3>🔐 Admin — Pending Requests</h3>
+    <div id="adminList"><p style="color:var(--muted);font-size:13px">Loading…</p></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   🔑 TELEGRAM CONFIG — PASTE YOUR VALUES HERE
+   ===================================================================== */
+const TELEGRAM_CONFIG = {
+  BOT_TOKEN: '9115048602:AAHye-ytfADb7RtLqC549PX1g49w3X_LoVA',
+  CHAT_ID:   '8094482230'
+};
+
+/* Admin passcode — change this */
+const ADMIN_PASSCODE = 'kgg1995';
+
+/* =====================================================================
+   POPULATE YEAR DROPDOWN (current year → 1995)
+   ===================================================================== */
+(function populateYears(){
+  const sel = document.getElementById('su-year');
+  const current = new Date().getFullYear();
+  for (let y = current; y >= 1995; y--){
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    sel.appendChild(opt);
+  }
+})();
+
+/* =====================================================================
+   API LAYER — Telegram + localStorage
+   ===================================================================== */
+const API = {
+
+  async sendTelegram(text, keyboard){
+    const url = 'https://api.telegram.org/bot' +
+      TELEGRAM_CONFIG.BOT_TOKEN + '/sendMessage';
+
+    const body = { chat_id: TELEGRAM_CONFIG.CHAT_ID, text };
+    if (keyboard) body.reply_markup = keyboard;
+
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await resp.json();
+    if (!data.ok) throw new Error(data.description || 'Telegram error');
+    return data;
+  },
+
+  async sendSignupToTelegram(user){
+    const text =
+      '🆕 New K.G.G membership request\n\n' +
+      '📧 Email: ' + user.email + '\n' +
+      '📅 Year of Initiation: ' + user.yearInitiated + '\n' +
+      '📍 Location: ' + user.location + '\n' +
+      '🍲 Fed/Cared by: ' + user.feeder + '\n' +
+      '🆔 User ID: ' + user.id + '\n' +
+      '🕒 ' + new Date().toLocaleString();
+
+    await API.sendTelegram(text, {
+      inline_keyboard: [[
+        { text: '✅ Approve', callback_data: 'approve_' + user.id },
+        { text: '❌ Reject',  callback_data: 'reject_'  + user.id }
+      ]]
+    });
+  },
+
+  async signup(payload){
+    const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
+    if (users.some(u => u.email === payload.email)) {
+      throw new Error('An account with this email already exists.');
+    }
+    const user = {
+      id: 'usr_' + Date.now(),
+      email: payload.email,
+      password: payload.password,
+      yearInitiated: payload.yearInitiated,
+      location: payload.location,
+      feeder: payload.feeder,
+      status: 'pending',
+      createdAt: new Date().toISOString()
+    };
+
+    await API.sendSignupToTelegram(user);
+
+    users.push(user);
+    localStorage.setItem('kgg_users', JSON.stringify(users));
+    return { ok:true, user, message:'Request sent to admins for approval.' };
+  },
+
+  async login(email, password){
+    const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
+    const user = users.find(u => u.email === email);
+    if (!user || user.password !== password) throw new Error('Invalid email or password.');
+    if (user.status === 'pending'){
+      const err = new Error('Your account is still awaiting admin approval.');
+      err.code = 'PENDING'; err.user = user; throw err;
+    }
+    if (user.status === 'rejected'){
+      const err = new Error('Your membership request was rejected. Contact the admin.');
+      err.code = 'REJECTED'; err.user = user; throw err;
+    }
+    localStorage.setItem('kgg_session', JSON.stringify(user));
+
+    // Notify admin chat of the sign-in
+    try {
+      await API.sendTelegram(
+        '🔐 Member signed in\n\n📧 ' + user.email +
+        '\n📅 Year: ' + user.yearInitiated +
+        '\n📍 Location: ' + user.location +
+        '\n🕒 ' + new Date().toLocaleString()
+      );
+    } catch(e){}
+
+    return { ok:true, user };
+  },
+
+  async checkStatus(email){
+    const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
+    const user = users.find(u => u.email === email);
+    if (!user) throw new Error('Account not found.');
+    return { ok:true, status:user.status, user };
+  },
+
+  async getAllUsers(){
+    return JSON.parse(localStorage.getItem('kgg_users') || '[]');
+  },
+
+  async setUserStatus(id, status){
+    const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
+    const i = users.findIndex(u => u.id === id);
+    if (i === -1) throw new Error('User not found.');
+    users[i].status = status;
+    localStorage.setItem('kgg_users', JSON.stringify(users));
+
+    try {
+      await API.sendTelegram(
+        (status === 'approved' ? '✅ Approved: ' : '❌ Rejected: ') +
+        users[i].email + ' (Year ' + users[i].yearInitiated + ')'
+      );
+    } catch(e){}
+
+    return users[i];
+  }
+};
+
+/* =====================================================================
+   UI HELPERS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+function showMsg(el, text, type='error'){ el.textContent = text; el.className = 'msg show ' + type; }
+function hideMsg(el){ el.className = 'msg'; }
+function setLoading(btn, loading, label){
+  if (loading){
+    btn.dataset.label = btn.textContent;
+    btn.innerHTML = '<span class="spin"></span>' + (label || 'Please wait…');
+    btn.disabled = true;
+  } else {
+    btn.textContent = btn.dataset.label || label || 'Submit';
+    btn.disabled = false;
+  }
+}
+function switchTab(tab){
+  $$('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  $('#panel-signup').classList.toggle('active', tab === 'signup');
+  $('#panel-login').classList.toggle('active', tab === 'login');
+  $('#statusScreen').classList.remove('active');
+  $('#tabs').style.display = 'flex';
+  hideMsg($('#signupMsg')); hideMsg($('#loginMsg'));
+}
+$$('#tabs button').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+$$('[data-switch]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); switchTab(a.dataset.switch); }));
+
+/* =====================================================================
+   STATUS SCREEN
+   ===================================================================== */
+let statusEmail = null;
+
+function showStatusScreen(user){
+  statusEmail = user.email;
+  $('#tabs').style.display = 'none';
+  $('#panel-signup').classList.remove('active');
+  $('#panel-login').classList.remove('active');
+  $('#statusScreen').classList.add('active');
+  $('#statusEmail').textContent = user.email;
+  renderStatus(user);
+}
+
+function renderStatus(user){
+  const status = user.status;
+  const icon = $('#statusIcon'), title = $('#statusTitle'),
+        text = $('#statusText'), btn = $('#statusAction'),
+        hint = $('#statusHint'), sum = $('#statusSummary');
+
+  btn.dataset.action = '';
+  hint.style.display = 'block';
+  hint.className = 'msg info show';
+  hint.style.marginTop = '18px';
+  hint.style.textAlign = 'left';
+
+  if (user.yearInitiated || user.location || user.feeder){
+    sum.style.display = 'block';
+    sum.innerHTML =
+      '<div class="rowline"><span>Year of Initiation</span><strong>' + (user.yearInitiated||'—') + '</strong></div>' +
+      '<div class="rowline"><span>Location</span><strong>' + (user.location||'—') + '</strong></div>' +
+      '<div class="rowline"><span>Fed / Cared by</span><strong>' + (user.feeder||'—') + '</strong></div>';
+  } else sum.style.display = 'none';
+
+  icon.className = 'status-icon ' + status;
+
+  if (status === 'pending'){
+    icon.textContent = '⏳';
+    title.textContent = 'Awaiting Approval';
+    text.innerHTML = 'Your request and initiation details have been sent to the K.G.G admin team on Telegram. You’ll be able to sign in once an admin approves your account.';
+    btn.textContent = 'Check Status Again';
+    btn.style.display = 'block';
+    hint.innerHTML = '💡 Approval is usually within a few minutes. Keep this page open and tap <strong>Check Status Again</strong>.';
+  } else if (status === 'approved'){
+    icon.textContent = '✅';
+    title.textContent = 'Approved!';
+    text.innerHTML = 'Congratulations — your K.G.G membership has been approved. You can now sign in.';
+    btn.textContent = 'Go to Sign In';
+    btn.dataset.action = 'login';
+    hint.style.display = 'none';
+  } else if (status === 'rejected'){
+    icon.textContent = '❌';
+    title.textContent = 'Request Declined';
+    text.innerHTML = 'Unfortunately your membership request was not approved. Please contact the K.G.G admin team for more information.';
+    btn.textContent = 'Back to Sign Up';
+    btn.dataset.action = 'back';
+    hint.style.display = 'none';
+  }
+}
+
+$('#statusAction').addEventListener('click', async () => {
+  const btn = $('#statusAction'), action = btn.dataset.action;
+  if (action === 'login'){ switchTab('login'); $('#li-email').value = statusEmail; return; }
+  if (action === 'back'){ switchTab('signup'); return; }
+
+  setLoading(btn, true, 'Checking…');
+  try {
+    const res = await API.checkStatus(statusEmail);
+    renderStatus(res.user);
+  } catch(err){
+    showMsg($('#statusHint'), err.message || 'Could not check status.', 'error');
+  } finally {
+    setLoading(btn, false);
+    if (!btn.dataset.action) btn.textContent = 'Check Status Again';
+  }
+});
+
+/* =====================================================================
+   SIGN UP
+   ===================================================================== */
+$('#signupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#signupMsg'), btn = $('#signupBtn');
+  hideMsg(msg);
+
+  const email    = $('#su-email').value.trim().toLowerCase();
+  const pass     = $('#su-pass').value;
+  const pass2    = $('#su-pass2').value;
+  const year     = $('#su-year').value;
+  const location = $('#su-location').value.trim();
+  const feeder   = $('#su-feeder').value.trim();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showMsg(msg, 'Please enter a valid email address.');
+  if (pass.length < 8) return showMsg(msg, 'Password must be at least 8 characters.');
+  if (pass !== pass2) return showMsg(msg, 'Passwords do not match.');
+  if (!year) return showMsg(msg, 'Please select your year of initiation.');
+  if (!location) return showMsg(msg, 'Please enter the location where you were initiated.');
+  if (!feeder)   return showMsg(msg, 'Please enter who fed / cared for you during initiation.');
+
+  setLoading(btn, true, 'Sending request…');
+  try {
+    const res = await API.signup({
+      email, password: pass,
+      yearInitiated: parseInt(year, 10),
+      location, feeder
+    });
+    showMsg(msg, '✅ ' + (res.message || 'Request sent.'), 'success');
+    $('#signupForm').reset();
+    setTimeout(() => showStatusScreen(res.user), 900);
+  } catch(err){
+    showMsg(msg, err.message || 'Something went wrong. Please try again.');
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+/* =====================================================================
+   SIGN IN — redirects approved members to members.html
+   ===================================================================== */
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#loginMsg'), btn = $('#loginBtn');
+  hideMsg(msg);
+
+  const email = $('#li-email').value.trim().toLowerCase();
+  const pass  = $('#li-pass').value;
+  if (!email || !pass) return showMsg(msg, 'Please enter your email and password.');
+
+  setLoading(btn, true, 'Signing in…');
+  try {
+    const res = await API.login(email, pass);
+    showMsg(msg, '✅ Welcome back, ' + res.user.email + '!', 'success');
+    setTimeout(() => { window.location.href = 'members.html'; }, 700);
+  } catch(err){
+    if (err.code === 'PENDING' || err.code === 'REJECTED'){
+      showStatusScreen(err.user);
+    } else {
+      showMsg(msg, err.message || 'Sign in failed.');
+    }
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+/* =====================================================================
+   ADMIN PANEL
+   ===================================================================== */
+$('#adminLink').addEventListener('click', async e => {
+  e.preventDefault();
+  const pass = prompt('Enter admin passcode:');
+  if (pass !== ADMIN_PASSCODE) { alert('Wrong passcode.'); return; }
+  $('#adminOverlay').classList.add('open');
+  await renderAdminList();
+});
+$('#adminClose').addEventListener('click', () => $('#adminOverlay').classList.remove('open'));
+
+async function renderAdminList(){
+  const users = await API.getAllUsers();
+  const pending = users.filter(u => u.status === 'pending');
+  const list = $('#adminList');
+
+  if (pending.length === 0){
+    list.innerHTML = '<p style="color:var(--muted);font-size:13px">No pending requests. 🎉</p>';
+    return;
+  }
+
+  list.innerHTML = '<ul class="admin-list">' + pending.map(u => `
+    <li class="admin-item">
+      <div class="name">${u.email}</div>
+      <div class="meta">
+        📅 Year: ${u.yearInitiated}<br>
+        📍 Location: ${u.location}<br>
+        🍲 Fed by: ${u.feeder}
+      </div>
+      <div class="actions">
+        <button class="btn-approve" data-act="approved" data-id="${u.id}">✅ Approve</button>
+        <button class="btn-reject"  data-act="rejected" data-id="${u.id}">❌ Reject</button>
+      </div>
+    </li>
+  `).join('') + '</ul>';
+
+  list.querySelectorAll('button[data-act]').forEach(b => {
+    b.addEventListener('click', async () => {
+      await API.setUserStatus(b.dataset.id, b.dataset.act);
+      await renderAdminList();
+    });
+  });
+}
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+            </html>
