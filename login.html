@@ -159,6 +159,10 @@
     <form id="signupForm" novalidate>
       <div class="section-label">Account Details</div>
       <div class="field">
+        <label for="su-name">Full Name</label>
+        <input type="text" id="su-name" placeholder="e.g. Gideon Kiplangat" required autocomplete="name">
+      </div>
+      <div class="field">
         <label for="su-email">Email Address</label>
         <input type="email" id="su-email" placeholder="you@example.com" required autocomplete="email">
       </div>
@@ -297,6 +301,7 @@ const API = {
   async sendSignupToTelegram(user){
     const text =
       '🆕 New K.G.G membership request\n\n' +
+      '👤 Name: ' + user.name + '\n' +
       '📧 Email: ' + user.email + '\n' +
       '📅 Year of Initiation: ' + user.yearInitiated + '\n' +
       '📍 Location: ' + user.location + '\n' +
@@ -319,6 +324,7 @@ const API = {
     }
     const user = {
       id: 'usr_' + Date.now(),
+      name: payload.name,
       email: payload.email,
       password: payload.password,
       yearInitiated: payload.yearInitiated,
@@ -352,10 +358,12 @@ const API = {
     // Notify admin chat of the sign-in
     try {
       await API.sendTelegram(
-        '🔐 Member signed in\n\n📧 ' + user.email +
-        '\n📅 Year: ' + user.yearInitiated +
-        '\n📍 Location: ' + user.location +
-        '\n🕒 ' + new Date().toLocaleString()
+        '🔐 Member signed in\n\n' +
+        '👤 ' + user.name + '\n' +
+        '📧 ' + user.email + '\n' +
+        '📅 Year: ' + user.yearInitiated + '\n' +
+        '📍 Location: ' + user.location + '\n' +
+        '🕒 ' + new Date().toLocaleString()
       );
     } catch(e){}
 
@@ -383,7 +391,7 @@ const API = {
     try {
       await API.sendTelegram(
         (status === 'approved' ? '✅ Approved: ' : '❌ Rejected: ') +
-        users[i].email + ' (Year ' + users[i].yearInitiated + ')'
+        users[i].name + ' (' + users[i].email + ') — Year ' + users[i].yearInitiated
       );
     } catch(e){}
 
@@ -447,9 +455,10 @@ function renderStatus(user){
   hint.style.marginTop = '18px';
   hint.style.textAlign = 'left';
 
-  if (user.yearInitiated || user.location || user.feeder){
+  if (user.name || user.yearInitiated || user.location || user.feeder){
     sum.style.display = 'block';
     sum.innerHTML =
+      '<div class="rowline"><span>Full Name</span><strong>' + (user.name||'—') + '</strong></div>' +
       '<div class="rowline"><span>Year of Initiation</span><strong>' + (user.yearInitiated||'—') + '</strong></div>' +
       '<div class="rowline"><span>Location</span><strong>' + (user.location||'—') + '</strong></div>' +
       '<div class="rowline"><span>Fed / Cared by</span><strong>' + (user.feeder||'—') + '</strong></div>';
@@ -506,6 +515,7 @@ $('#signupForm').addEventListener('submit', async e => {
   const msg = $('#signupMsg'), btn = $('#signupBtn');
   hideMsg(msg);
 
+  const name     = $('#su-name').value.trim();
   const email    = $('#su-email').value.trim().toLowerCase();
   const pass     = $('#su-pass').value;
   const pass2    = $('#su-pass2').value;
@@ -513,6 +523,7 @@ $('#signupForm').addEventListener('submit', async e => {
   const location = $('#su-location').value.trim();
   const feeder   = $('#su-feeder').value.trim();
 
+  if (!name) return showMsg(msg, 'Please enter your full name.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showMsg(msg, 'Please enter a valid email address.');
   if (pass.length < 8) return showMsg(msg, 'Password must be at least 8 characters.');
   if (pass !== pass2) return showMsg(msg, 'Passwords do not match.');
@@ -523,6 +534,7 @@ $('#signupForm').addEventListener('submit', async e => {
   setLoading(btn, true, 'Sending request…');
   try {
     const res = await API.signup({
+      name,
       email, password: pass,
       yearInitiated: parseInt(year, 10),
       location, feeder
@@ -552,7 +564,7 @@ $('#loginForm').addEventListener('submit', async e => {
   setLoading(btn, true, 'Signing in…');
   try {
     const res = await API.login(email, pass);
-    showMsg(msg, '✅ Welcome back, ' + res.user.email + '!', 'success');
+    showMsg(msg, '✅ Welcome back, ' + (res.user.name || res.user.email) + '!', 'success');
     setTimeout(() => { window.location.href = 'members.html'; }, 700);
   } catch(err){
     if (err.code === 'PENDING' || err.code === 'REJECTED'){
@@ -589,8 +601,9 @@ async function renderAdminList(){
 
   list.innerHTML = '<ul class="admin-list">' + pending.map(u => `
     <li class="admin-item">
-      <div class="name">${u.email}</div>
+      <div class="name">${u.name || u.email}</div>
       <div class="meta">
+        📧 ${u.email}<br>
         📅 Year: ${u.yearInitiated}<br>
         📍 Location: ${u.location}<br>
         🍲 Fed by: ${u.feeder}
@@ -616,4 +629,4 @@ async function renderAdminList(){
 $('#year').textContent = new Date().getFullYear();
 </script>
 </body>
-            </html>
+  </html>
