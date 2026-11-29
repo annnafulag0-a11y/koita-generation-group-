@@ -3,135 +3,514 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Koita Generation Group (K.G.G)</title>
+<title>Koita Generation Group (KGG)</title>
 <style>
   :root{
-    --bg:#0b1020;
-    --card:#141b33;
-    --card-2:#1b2445;
-    --accent:#f5b301;
-    --accent-2:#ffd75e;
-    --text:#eef2ff;
-    --muted:#9aa4c7;
-    --border:rgba(255,255,255,0.08);
-    --font:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    --green-dark:#0b3b22;
+    --green-main:#146c3a;
+    --green-light:#1a8246;
+    --gold:#eab308;
+    --gold-light:#facc15;
+    --bg-cream:#fcfbf7;
+    --text-dark:#1a1a1a;
+    --text-light:#f4f4f4;
+    --border-color:#d1d5db;
+    --font-heading:'Georgia', serif;
+    --font-body:'Segoe UI', system-ui, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    font-family:var(--font);
-    background:radial-gradient(circle at 20% 0%,#1b2445 0%,#0b1020 60%) fixed;
-    color:var(--text);
-    min-height:100vh;
+    font-family:var(--font-body);
+    background-color:var(--bg-cream);
+    color:var(--text-dark);
+  }
+  a{text-decoration:none;color:inherit}
+
+  /* ================= TOP HEADER ================= */
+  .top-header{
+    background:#fff;
+    padding:10px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid var(--green-dark);
+    flex-wrap:wrap;
+    gap:15px;
+  }
+  .header-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+  }
+  .kgg-logo-text{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:var(--green-dark);
+    line-height:1;
+  }
+  .kgg-logo-text .kgg{
+    font-size:36px;
+    font-weight:900;
+    letter-spacing:-1px;
+  }
+  .kgg-logo-text .book{
+    font-size:14px;
+    color:var(--gold);
+    margin-top:-2px;
+  }
+  .header-titles h1{
+    font-family:var(--font-heading);
+    font-size:22px;
+    color:var(--green-dark);
+    font-weight:700;
+  }
+  .header-titles p{
+    font-family:var(--font-heading);
+    font-size:14px;
+    font-style:italic;
+    color:var(--green-main);
+    margin-top:2px;
+  }
+  .header-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .founded-badge{
+    background:var(--green-dark);
+    color:#fff;
+    padding:6px 14px;
+    border-radius:4px;
+    font-size:12px;
+    font-weight:bold;
+  }
+  .btn{
+    padding:8px 18px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:0.2s;
+  }
+  .btn-signin{
+    background:var(--green-main);
+    color:#fff;
+    border:1px solid var(--green-dark);
+  }
+  .btn-signup{
+    background:var(--gold);
+    color:var(--green-dark);
+    border:1px solid var(--gold);
+  }
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+
+  /* ================= NAV BAR ================= */
+  .main-nav{
+    background:var(--green-main);
+    display:flex;
+    align-items:center;
+    padding:0 20px;
+    overflow-x:auto;
+    border-bottom:4px solid var(--gold);
+  }
+  .main-nav a{
+    color:#fff;
+    padding:12px 18px;
+    font-size:14px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    white-space:nowrap;
+    border-right:1px solid rgba(255,255,255,0.1);
+  }
+  .main-nav a:hover, .main-nav a.active{
+    background:var(--gold);
+    color:var(--green-dark);
+  }
+
+  /* ================= HERO SECTION ================= */
+  .hero{
+    position:relative;
+    /* Replace with your actual hero image */
+    background: url('images/hero-bg.jpg') center/cover no-repeat;
+    background-color:#2d4a3e; /* Fallback color */
+    min-height:400px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    color:#fff;
+  }
+  /* Dark overlay to make text readable */
+  .hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+    z-index:1;
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:800px;
+  }
+  .hero h2{
+    font-size:clamp(24px, 4vw, 38px);
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+  }
+  .hero .kgg-large{
+    font-size:clamp(60px, 10vw, 100px);
+    font-weight:900;
+    line-height:1;
+    color:#fff;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+    margin:10px 0;
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:24px;
+    gap:20px;
   }
-  .card{
-    width:100%;
-    max-width:420px;
-    text-align:center;
-    background:linear-gradient(180deg,var(--card),var(--card-2));
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:36px 28px 32px;
-    box-shadow:0 25px 60px rgba(0,0,0,.45);
+  .hero .kgg-large::before,
+  .hero .kgg-large::after{
+    content:'';
+    height:4px;
+    width:60px;
+    background:var(--gold);
+    display:block;
+  }
+  .hero .founded-banner{
+    background:var(--green-dark);
+    color:#fff;
+    display:inline-block;
+    padding:6px 30px;
+    font-family:var(--font-heading);
+    font-style:italic;
+    font-size:22px;
+    clip-path: polygon(10% 0, 90% 0, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+    margin-bottom:15px;
+  }
+  .hero .subtitle{
+    font-size:18px;
+    font-weight:600;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    margin-bottom:15px;
+  }
+  .hero .director-badge{
+    background:rgba(11,59,34,0.85);
+    border:1px solid var(--gold);
+    display:inline-block;
+    padding:8px 24px;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:25px;
+  }
+  .hero .director-badge span{color:var(--gold)}
+  
+  .hero-buttons{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn-hero{
+    padding:12px 28px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:2px solid transparent;
+    box-shadow:0 4px 6px rgba(0,0,0,0.3);
+  }
+  .btn-join{
+    background:var(--green-dark);
+    color:#fff;
+    border-color:var(--green-dark);
+  }
+  .btn-login{
+    background:var(--gold);
+    color:var(--green-dark);
+    border-color:var(--gold);
   }
   
-  /* --- UPDATED LOGO STYLES --- */
-  .logo-container {
-    width: 100%;
-    max-width: 260px;
-    margin: 0 auto 20px;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    /* Optional: adds a subtle gold border around the image */
-    border: 2px solid rgba(245,179,1,0.3);
-  }
-  .logo-container img {
-    width: 100%;
-    height: auto;
-    display: block;
+  /* Wavy Bottom Border */
+  .hero-wave{
+    position:absolute;
+    bottom:-1px;
+    left:0;
+    width:100%;
+    height:40px;
+    background:var(--bg-cream);
+    clip-path: ellipse(60% 100% at 50% 100%);
+    z-index:2;
   }
 
-  h1{font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
-  .sub{font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:.5px}
-  
-  .motto{
-    display:inline-block;
-    margin-top:22px;
-    padding:10px 22px;
-    border-radius:999px;
-    background:rgba(245,179,1,.12);
-    border:1px solid rgba(245,179,1,.35);
-    font-size:13px;
-    color:var(--accent-2);
+  /* ================= INFO COLUMNS ================= */
+  .info-section{
+    padding:40px 20px;
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap:25px;
+    align-items:start;
+  }
+  .info-card{
+    background:#fff;
+    border:1px solid var(--border-color);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  }
+  .info-header{
+    background:var(--green-dark);
+    color:#fff;
+    padding:12px 16px;
+    font-size:18px;
     font-weight:700;
-    letter-spacing:2px;
+    display:flex;
+    align-items:center;
+    gap:10px;
   }
-  .motto span{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:500;display:block;margin-top:2px}
-  
-  .actions{margin-top:32px;display:grid;gap:12px}
-  .btn{
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    padding:14px 20px;
-    border-radius:12px;
-    font-weight:700;font-size:15px;
-    text-decoration:none;
-    transition:.25s;
-    font-family:var(--font);
-  }
-  .btn-primary{
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    color:#0b1020;
-    box-shadow:0 10px 26px rgba(245,179,1,.32);
-  }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(245,179,1,.45)}
-  .btn-outline{
-    background:rgba(255,255,255,.05);
-    border:1px solid var(--border);
-    color:var(--text);
-  }
-  .btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
-  
-  .footer{
-    margin-top:30px;
-    font-size:12px;
-    color:#5e6788;
+  .info-body{
+    padding:20px;
+    font-size:14.5px;
     line-height:1.6;
+    color:#444;
+  }
+  .btn-learn-more{
+    display:inline-block;
+    background:var(--green-main);
+    color:#fff;
+    padding:8px 20px;
+    border-radius:4px;
+    font-weight:bold;
+    margin-top:15px;
+    font-size:14px;
+    border:none;
+    cursor:pointer;
+  }
+
+  /* Values Grid */
+  .values-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+  }
+  .value-item{
+    background:#fdfbf5;
+    border:1px solid var(--gold);
+    border-radius:6px;
+    padding:10px 5px;
+    text-align:center;
+    font-weight:600;
+    font-size:13px;
+    color:var(--green-dark);
+  }
+
+  /* Director Card */
+  .director-content{
+    display:flex;
+    align-items:center;
+    gap:15px;
+  }
+  .director-img{
+    width:100px;
+    height:120px;
+    object-fit:cover;
+    border-radius:6px;
+    border:3px solid var(--gold);
+    background:#e5e7eb;
+  }
+  .director-info h4{
+    color:var(--green-dark);
+    font-size:18px;
+    margin-bottom:2px;
+  }
+  .director-info .title{
+    font-family:var(--font-heading);
+    font-style:italic;
+    color:var(--green-main);
+    font-size:14px;
+    margin-bottom:8px;
+  }
+  .director-info .quote{
+    font-family:var(--font-heading);
+    font-style:italic;
+    color:#666;
+    font-size:13px;
+    border-left:2px solid var(--gold);
+    padding-left:8px;
+  }
+
+  /* ================= FOOTER ================= */
+  .footer{
+    background:var(--green-dark);
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    position:relative;
+    border-top:6px solid var(--gold);
+  }
+  .footer-pattern{
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(234,179,8,0.1) 10px, rgba(234,179,8,0.1) 20px);
+    z-index:1;
+  }
+  .footer-text{
+    position:relative;
+    z-index:2;
+    font-family:var(--font-heading);
+    font-style:italic;
+    font-size:18px;
+    letter-spacing:0.5px;
+  }
+
+  @media (max-width: 768px) {
+    .header-titles h1{font-size:18px}
+    .values-grid{grid-template-columns:repeat(2, 1fr)}
+    .director-content{flex-direction:column;text-align:center}
+    .director-info .quote{border-left:none;padding-left:0;border-top:2px solid var(--gold);padding-top:8px}
   }
 </style>
 </head>
 <body>
 
-<div class="card">
-  
-  <!-- LOGO ADDED HERE -->
-  <div class="logo-container">
-    <img src="kgg-logo.jpg" alt="Koita Generation Group Logo">
-  </div>
+  <!-- ================= TOP HEADER ================= -->
+  <header class="top-header">
+    <div class="header-left">
+      <div class="kgg-logo-text">
+        <span class="kgg">KGG</span>
+        <span class="book">📖</span>
+      </div>
+      <div class="header-titles">
+        <h1>KOITA GENERATION GROUP (KGG)</h1>
+        <p>Building Men of Faith, Character and Responsibility.</p>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <div class="founded-badge">Founded: 1995</div>
+      <a href="login.html" class="btn btn-signin">
+        <span>👤</span> Sign In
+      </a>
+      <a href="login.html" class="btn btn-signup">
+        <span>👤+</span> Sign Up
+      </a>
+    </div>
+  </header>
 
-  <h1>Koita Generation Group</h1>
-  <p class="sub">Founded 1995 · Director Gideon Kiplangat (Koita)</p>
+  <!-- ================= NAV BAR ================= -->
+  <nav class="main-nav">
+    <a href="index.html" class="active"><span>🏠</span> Home</a>
+    <a href="#about"><span>👥</span> About KGG</a>
+    <a href="#values"><span>⭐</span> Our Values</a>
+    <a href="#director"><span>👤</span> Our Director</a>
+    <a href="#initiation"><span>✝️</span> Initiation</a>
+    <a href="members.html"><span>📊</span> Members Dashboard</a>
+    <a href="#contact"><span>✉️</span> Contact Us</a>
+  </nav>
 
-  <div class="motto">
-    TWAF
-    <span>Our Motto</span>
-  </div>
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>KOITA GENERATION GROUP</h2>
+      <div class="kgg-large">KGG</div>
+      <div class="founded-banner">Founded 1995</div>
+      
+      <p class="subtitle">"Building Men of Faith, Character and Responsibility."</p>
+      
+      <div class="director-badge">
+        Director: <span>Gideon Kiplangat (Koita)</span>
+      </div>
+      
+      <div class="hero-buttons">
+        <a href="login.html" class="btn-hero btn-join">
+          <span>👥</span> JOIN KGG
+        </a>
+        <a href="login.html" class="btn-hero btn-login">
+          <span>➡️</span> MEMBER SIGN IN
+        </a>
+      </div>
+    </div>
+    <div class="hero-wave"></div>
+  </section>
 
-  <div class="actions">
-    <a href="login.html" class="btn btn-primary">Sign Up / Sign In →</a>
-    <a href="members.html" class="btn btn-outline">View Members</a>
-  </div>
+  <!-- ================= INFO COLUMNS ================= -->
+  <section class="info-section">
+    
+    <!-- About KGG -->
+    <div class="info-card" id="about">
+      <div class="info-header">
+        <span>ℹ️</span> About KGG
+      </div>
+      <div class="info-body">
+        <p>Koita Generation Group (KGG) is a Christian brotherhood group, founded in 1995, for men undergoing church-based circumcision and Christian initiation. Our aim is to raise responsible, faithful and disciplined men in society.</p>
+        <button class="btn-learn-more">Learn More →</button>
+      </div>
+    </div>
 
-  <div class="footer">
-    © <span id="year"></span> K.G.G · All rights reserved
-  </div>
-</div>
+    <!-- Our Values -->
+    <div class="info-card" id="values">
+      <div class="info-header">
+        <span>⭐</span> Our Values
+      </div>
+      <div class="info-body">
+        <div class="values-grid">
+          <div class="value-item">Faith</div>
+          <div class="value-item">Unity</div>
+          <div class="value-item">Discipline</div>
+          <div class="value-item">Respect</div>
+          <div class="value-item">Integrity</div>
+          <div class="value-item">Courage</div>
+          <div class="value-item">Responsibility</div>
+          <div class="value-item">Leadership</div>
+          <div class="value-item">Humility</div>
+          <div class="value-item">Brotherhood</div>
+        </div>
+      </div>
+    </div>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+    <!-- Our Director -->
+    <div class="info-card" id="director">
+      <div class="info-header">
+        <span>👤</span> Our Director
+      </div>
+      <div class="info-body">
+        <div class="director-content">
+          <!-- Replace with actual director image -->
+          <img src="images/director.jpg" alt="Gideon Kiplangat" class="director-img" onerror="this.src='https://via.placeholder.com/100x120?text=Photo'">
+          <div class="director-info">
+            <h4>Gideon Kiplangat</h4>
+            <div class="title">(Koita) Director, KGG</div>
+            <div class="quote">"Together for a better generation"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-pattern"></div>
+    <div class="footer-text">
+      KGG – Founded 1995 | Faith • Unity • Discipline • Responsibility
+    </div>
+  </footer>
+
 </body>
 </html>
