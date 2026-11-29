@@ -3,482 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Koita Generation Group (K.G.G) — Founded 1995</title>
-<meta name="description" content="Koita Generation Group (K.G.G) — A fellowship of church-initiated men, founded in 1995 under Director Gideon Kiplangat (Koita). Motto: TWAF.">
+<title>Koita Generation Group (K.G.G)</title>
 <style>
   :root{
-    --bg:#0b1020;--bg-2:#0f1630;--card:#141b33;--card-2:#1b2445;
-    --accent:#f5b301;--accent-2:#ffd75e;--text:#eef2ff;--muted:#9aa4c7;
-    --border:rgba(255,255,255,0.08);--radius:18px;
+    --bg:#0b1020;
+    --card:#141b33;
+    --card-2:#1b2445;
+    --accent:#f5b301;
+    --accent-2:#ffd75e;
+    --text:#eef2ff;
+    --muted:#9aa4c7;
+    --border:rgba(255,255,255,0.08);
     --font:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    --max:1160px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
-  .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
-
-  /* ================= NAVBAR ================= */
-  header.nav{
-    position:sticky;top:0;z-index:100;
-    background:rgba(11,16,32,.82);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--border);
+  body{
+    font-family:var(--font);
+    background:radial-gradient(circle at 20% 0%,#1b2445 0%,#0b1020 60%) fixed;
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
   }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand .logo{
-    width:44px;height:44px;border-radius:50%;
+  .card{
+    width:100%;
+    max-width:420px;
+    text-align:center;
+    background:linear-gradient(180deg,var(--card),var(--card-2));
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:44px 28px 36px;
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+  }
+  .logo{
+    width:80px;height:80px;margin:0 auto 18px;
+    border-radius:50%;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:14px;color:#0b1020;letter-spacing:.5px;
-    box-shadow:0 6px 18px rgba(245,179,1,.35);flex-shrink:0;
+    font-weight:800;font-size:24px;color:#0b1020;letter-spacing:1px;
+    box-shadow:0 10px 28px rgba(245,179,1,.4);
   }
-  .brand .name{font-size:15px;font-weight:700;line-height:1.15}
-  .brand .name small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.4px;margin-top:2px}
-  .nav-links{display:flex;align-items:center;gap:8px}
-  .nav-links a{padding:9px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);transition:.2s}
-  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
-  .btn-cta{
-    padding:10px 20px !important;border-radius:10px !important;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2)) !important;
-    color:#0b1020 !important;font-weight:700 !important;
-    box-shadow:0 6px 18px rgba(245,179,1,.3);
+  h1{font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1.2}
+  .sub{font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:.5px}
+  .motto{
+    display:inline-block;
+    margin-top:22px;
+    padding:10px 22px;
+    border-radius:999px;
+    background:rgba(245,179,1,.12);
+    border:1px solid rgba(245,179,1,.35);
+    font-size:13px;
+    color:var(--accent-2);
+    font-weight:700;
+    letter-spacing:2px;
   }
-  .btn-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(245,179,1,.4)}
-  .menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:20px;padding:8px 12px;border-radius:9px;cursor:pointer}
-  @media (max-width:820px){
-    .nav-links{position:fixed;top:70px;right:0;left:0;flex-direction:column;align-items:stretch;gap:4px;background:var(--bg-2);padding:16px 22px;border-bottom:1px solid var(--border);transform:translateY(-120%);transition:.3s ease;z-index:99}
-    .nav-links.open{transform:translateY(0)}
-    .nav-links a{padding:12px 14px}
-    .menu-toggle{display:block}
+  .motto span{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:500;display:block;margin-top:2px}
+  .actions{margin-top:32px;display:grid;gap:12px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 20px;
+    border-radius:12px;
+    font-weight:700;font-size:15px;
+    text-decoration:none;
+    transition:.25s;
+    font-family:var(--font);
   }
-
-  /* ================= HERO ================= */
-  .hero{
-    position:relative;padding:90px 0 100px;
-    background:
-      radial-gradient(circle at 15% 10%,rgba(245,179,1,.14),transparent 45%),
-      radial-gradient(circle at 90% 90%,rgba(255,215,94,.08),transparent 50%),
-      linear-gradient(180deg,var(--bg-2),var(--bg));
-    overflow:hidden;
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#0b1020;
+    box-shadow:0 10px 26px rgba(245,179,1,.32);
   }
-  .hero::before{
-    content:'';position:absolute;inset:0;
-    background-image:
-      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-    background-size:56px 56px;
-    mask-image:radial-gradient(circle at center,black 20%,transparent 75%);
-    pointer-events:none;
-  }
-  .hero-inner{position:relative;text-align:center;max-width:820px;margin:0 auto}
-  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.35);color:var(--accent-2);font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
-  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(245,179,1,.6);animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.5)}50%{box-shadow:0 0 0 8px rgba(245,179,1,0)}}
-  .hero h1{font-size:clamp(32px,5.6vw,58px);font-weight:800;line-height:1.08;letter-spacing:-1px;margin:22px 0 16px}
-  .hero h1 .accent{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:620px;margin:0 auto}
-  .motto-pill{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--border);font-size:14px;color:var(--muted)}
-  .motto-pill strong{color:var(--accent-2);font-weight:800;letter-spacing:2px;font-size:15px}
-  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-weight:700;font-size:15px;transition:.25s;border:1px solid transparent;cursor:pointer;font-family:var(--font)}
-  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b1020;box-shadow:0 10px 26px rgba(245,179,1,.32)}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(245,179,1,.45)}
-  .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text)}
-  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
-
-  /* ================= STATS ================= */
-  .stats{position:relative;margin-top:-46px;z-index:5}
-  .stats-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
-    background:linear-gradient(180deg,var(--card),var(--card-2));
-    border:1px solid var(--border);border-radius:var(--radius);
-    padding:26px 20px;box-shadow:0 25px 60px rgba(0,0,0,.45);
+  .btn-outline{
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);
+    color:var(--text);
   }
-  .stat{text-align:center;padding:6px}
-  .stat .num{font-size:clamp(22px,3.4vw,32px);font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
-  .stat .lbl{font-size:12.5px;color:var(--muted);margin-top:4px;letter-spacing:.4px}
-  @media (max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}}
-
-  /* ================= SECTIONS ================= */
-  section{padding:90px 0}
-  .section-head{max-width:680px;margin:0 auto 52px;text-align:center}
-  .eyebrow{color:var(--accent-2);font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
-  .section-head h2{font-size:clamp(26px,3.8vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.5px}
-  .section-head p{color:var(--muted);margin-top:12px;font-size:15.5px}
-
-  /* ================= ABOUT ================= */
-  .about{background:linear-gradient(180deg,var(--bg),var(--bg-2))}
-  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
-  @media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:34px}}
-  .about-visual{position:relative;padding:32px;border-radius:var(--radius);background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden}
-  .about-visual::after{content:'1995';position:absolute;right:-14px;bottom:-40px;font-size:180px;font-weight:900;color:rgba(245,179,1,.06);line-height:1;letter-spacing:-8px;pointer-events:none}
-  .about-visual .founder{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
-  .founder-avatar{width:64px;height:64px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#0b1020;font-size:20px;box-shadow:0 8px 22px rgba(245,179,1,.35)}
-  .founder h4{font-size:16px;font-weight:700}
-  .founder p{font-size:13px;color:var(--muted);margin-top:2px}
-  .about-visual .quote{margin-top:24px;padding-top:22px;border-top:1px dashed var(--border);font-size:15px;color:var(--text);font-style:italic;position:relative;z-index:1}
-  .about-visual .quote span{color:var(--accent-2);font-weight:800;font-style:normal}
-  .about-text p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
-  .about-text p strong{color:var(--text);font-weight:700}
-  .about-points{list-style:none;margin-top:24px;display:grid;gap:12px}
-  .about-points li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--text)}
-  .about-points .check{width:22px;height:22px;border-radius:50%;flex-shrink:0;background:rgba(61,220,151,.14);border:1px solid rgba(61,220,151,.4);color:#3ddc97;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;margin-top:2px}
-
-  /* ================= VALUES ================= */
-  .values{background:var(--bg-2)}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  @media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:560px){.cards{grid-template-columns:1fr}}
-  .card{padding:30px 26px;border-radius:var(--radius);background:linear-gradient(160deg,var(--card),var(--card-2));border:1px solid var(--border);transition:.3s;position:relative;overflow:hidden}
-  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:left;transition:.35s}
-  .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.4);border-color:rgba(245,179,1,.25)}
-  .card:hover::before{transform:scaleX(1)}
-  .card .icon{width:52px;height:52px;border-radius:14px;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.28);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
-  .card h3{font-size:17px;font-weight:700;margin-bottom:8px}
-  .card p{font-size:14px;color:var(--muted)}
-
-  /* ================= MOTTO ================= */
-  .motto-band{background:radial-gradient(circle at 20% 50%,rgba(245,179,1,.14),transparent 60%),linear-gradient(135deg,var(--card-2),var(--card));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:70px 0;text-align:center}
-  .motto-band .label{font-size:12.5px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-weight:700}
-  .motto-band .word{font-size:clamp(48px,10vw,110px);font-weight:900;letter-spacing:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;margin:14px 0 10px}
-  .motto-band .sub{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto}
-
-  /* ================= JOIN ================= */
-  .join{padding:100px 0}
-  .join-card{position:relative;text-align:center;padding:64px 34px;border-radius:26px;background:radial-gradient(circle at 50% 0%,rgba(245,179,1,.16),transparent 60%),linear-gradient(180deg,var(--card-2),var(--card));border:1px solid rgba(245,179,1,.22);box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden}
-  .join-card h2{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.5px}
-  .join-card p{color:var(--muted);max-width:540px;margin:14px auto 0;font-size:15.5px}
-  .join-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-  .join-note{margin-top:22px;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
-  .join-note .shield{color:#3ddc97}
-
-  /* ================= FOOTER ================= */
-  footer{background:var(--bg);border-top:1px solid var(--border);padding:56px 0 26px}
-  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
-  @media (max-width:780px){.footer-grid{grid-template-columns:1fr;gap:30px}}
-  .footer-brand p{color:var(--muted);font-size:14px;margin-top:14px;max-width:340px}
-  .footer-col h5{font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:14px}
-  .footer-col a{display:block;color:var(--muted);font-size:14px;padding:5px 0;transition:.2s}
-  .footer-col a:hover{color:var(--text)}
-  .footer-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--border);text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7}
-  .footer-bottom strong{color:var(--text)}
-
-  .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.3,1)}
-  .reveal.in{opacity:1;transform:none}
-
-  /* ================= REDIRECT NOTICE ================= */
-  .redirect-notice{
-    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-    background:var(--card);border:1px solid rgba(245,179,1,.4);
-    color:var(--accent-2);padding:12px 22px;border-radius:12px;
-    font-size:13px;font-weight:600;z-index:9999;
-    box-shadow:0 10px 30px rgba(0,0,0,.5);
-    display:none;align-items:center;gap:10px;
+  .btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+  .footer{
+    margin-top:30px;
+    font-size:12px;
+    color:#5e6788;
+    line-height:1.6;
   }
-  .redirect-notice.show{display:flex}
-  .redirect-notice .spinner{
-    width:14px;height:14px;border:2px solid rgba(245,179,1,.3);
-    border-top-color:var(--accent);border-radius:50%;
-    animation:spin 0.7s linear infinite;
-  }
-  @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
 
-<!-- ================= NAVBAR ================= -->
-<header class="nav">
-  <div class="container nav-inner">
-    <a href="#top" class="brand">
-      <div class="logo">KGG</div>
-      <div class="name">
-        Koita Generation Group
-        <small>Founded 1995 · Motto: TWAF</small>
-      </div>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
-    <nav class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#values">Our Pillars</a>
-      <a href="#motto">Motto</a>
-      <a href="members.html">Members</a>
-      <a href="login.html" class="btn-cta">Join / Log In</a>
-    </nav>
-  </div>
-</header>
+<div class="card">
+  <div class="logo">KGG</div>
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="top">
-  <div class="container hero-inner">
-    <div class="badge"><span class="dot"></span> Established 1995</div>
-    <h1>Koita Generation Group<br><span class="accent">(K.G.G)</span></h1>
-    <p class="lead">
-      A brotherhood of men initiated in the Church — united by faith, tradition,
-      and a shared commitment to grow together under the motto <strong>TWAF</strong>.
-    </p>
-    <div class="motto-pill">Our Motto <strong>TWAF</strong></div>
-    <div class="hero-cta">
-      <a href="login.html" class="btn btn-primary">Request Membership →</a>
-      <a href="#about" class="btn btn-ghost">Learn More</a>
-    </div>
-  </div>
-</section>
+  <h1>Koita Generation Group</h1>
+  <p class="sub">Founded 1995 · Director Gideon Kiplangat (Koita)</p>
 
-<!-- ================= STATS ================= -->
-<div class="container stats">
-  <div class="stats-grid">
-    <div class="stat"><div class="num">1995</div><div class="lbl">Year Founded</div></div>
-    <div class="stat"><div class="num">1</div><div class="lbl">Founding Director</div></div>
-    <div class="stat"><div class="num">TWAF</div><div class="lbl">Our Motto</div></div>
-    <div class="stat"><div class="num" id="memberCount">0</div><div class="lbl">Members</div></div>
+  <div class="motto">
+    TWAF
+    <span>Our Motto</span>
   </div>
-</div>
 
-<!-- ================= ABOUT ================= -->
-<section class="about" id="about">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">About K.G.G</div>
-      <h2>A legacy of faith &amp; brotherhood since 1995</h2>
-      <p>Built on church initiation, guided by a clear mission, and led from the very beginning by a dedicated director.</p>
-    </div>
-    <div class="about-grid">
-      <div class="about-visual reveal">
-        <div class="founder">
-          <div class="founder-avatar">GK</div>
-          <div>
-            <h4>Director Gideon Kiplangat</h4>
-            <p>Known as “Koita” · Founder &amp; Director</p>
-          </div>
-        </div>
-        <div class="quote">
-          “We are men initiated in the Church — bound by faith, respect, and
-          the commitment to lift one another. Our motto is <span>TWAF</span>.”
-        </div>
-      </div>
-      <div class="about-text reveal">
-        <p>
-          <strong>Koita Generation Group (K.G.G)</strong> was founded in
-          <strong>1995</strong> under the leadership of
-          <strong>Director Gideon Kiplangat</strong>, fondly known as
-          <strong>Koita</strong>.
-        </p>
-        <p>
-          K.G.G is a group exclusively for <strong>men who were initiated in the
-          Church</strong>. It is a fellowship where faith and tradition meet —
-          a place where men are encouraged to grow spiritually, support one
-          another, and carry forward the values passed down by previous
-          generations.
-        </p>
-        <p>
-          Since its founding, the group has remained guided by its motto
-          <strong>TWAF</strong> — the bond that defines our identity and
-          the spirit we carry together.
-        </p>
-        <ul class="about-points">
-          <li><span class="check">✓</span> Founded in 1995 — decades of tradition</li>
-          <li><span class="check">✓</span> Led by Director Gideon Kiplangat (Koita)</li>
-          <li><span class="check">✓</span> A fellowship for church-initiated men</li>
-          <li><span class="check">✓</span> Guided by the motto TWAF</li>
-        </ul>
-      </div>
-    </div>
+  <div class="actions">
+    <a href="login.html" class="btn btn-primary">Sign Up / Sign In →</a>
+    <a href="members.html" class="btn btn-outline">View Members</a>
   </div>
-</section>
 
-<!-- ================= VALUES ================= -->
-<section class="values" id="values">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Our Pillars</div>
-      <h2>What we stand for</h2>
-      <p>The values that define every member of Koita Generation Group.</p>
-    </div>
-    <div class="cards">
-      <div class="card reveal">
-        <div class="icon">⛪</div>
-        <h3>Faith First</h3>
-        <p>We are men initiated in the Church. Our faith is the foundation of every gathering, decision, and relationship.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">🤝</div>
-        <h3>Brotherhood</h3>
-        <p>We stand together. Members support one another through life, faith, and generations — as one family.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">🕊️</div>
-        <h3>Respect &amp; Tradition</h3>
-        <p>We honour the traditions of our elders and carry them forward with dignity, discipline, and integrity.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">🌱</div>
-        <h3>Growth</h3>
-        <p>We encourage every member to grow spiritually, personally, and communally for the good of the group.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">🔗</div>
-        <h3>TWAF Spirit</h3>
-        <p>Our motto — TWAF — is the bond that unites us. It is lived, not just spoken.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon">👑</div>
-        <h3>Legacy</h3>
-        <p>Founded in 1995 under Director Gideon Kiplangat (Koita), K.G.G continues to build a legacy for future generations.</p>
-      </div>
-    </div>
+  <div class="footer">
+    © <span id="year"></span> K.G.G · All rights reserved
   </div>
-</section>
-
-<!-- ================= MOTTO ================= -->
-<section class="motto-band" id="motto">
-  <div class="container reveal">
-    <div class="label">The Motto of K.G.G</div>
-    <div class="word">TWAF</div>
-    <p class="sub">The word that has bound the men of Koita Generation Group since 1995.</p>
-  </div>
-</section>
-
-<!-- ================= JOIN ================= -->
-<section class="join" id="join">
-  <div class="container">
-    <div class="join-card reveal">
-      <h2>Become a Member of K.G.G</h2>
-      <p>
-        Membership is by request and approval. Sign up with your email and
-        password, and our admin team will review your request before you gain
-        access.
-      </p>
-      <div class="join-cta">
-        <a href="membership.html" class="btn btn-primary">Request Membership →</a>
-        <a href="login.html" class="btn btn-ghost">Already a Member? Log In</a>
-      </div>
-      <div class="join-note">
-        <span class="shield">🛡️</span> All requests are reviewed and approved by the K.G.G admin team.
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#top" class="brand">
-          <div class="logo">KGG</div>
-          <div class="name">
-            Koita Generation Group
-            <small>Founded 1995 · Motto: TWAF</small>
-          </div>
-        </a>
-        <p>
-          A brotherhood of men initiated in the Church, founded in 1995 under
-          Director Gideon Kiplangat (Koita).
-        </p>
-      </div>
-      <div class="footer-col">
-        <h5>Explore</h5>
-        <a href="#about">About K.G.G</a>
-        <a href="#values">Our Pillars</a>
-        <a href="#motto">Motto</a>
-        <a href="members.html">Members</a>
-      </div>
-      <div class="footer-col">
-        <h5>Membership</h5>
-        <a href="membership.html">Request Access</a>
-        <a href="login.html">Log In</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      © <span id="year"></span> <strong>Koita Generation Group (K.G.G)</strong>. All rights reserved.<br>
-      Founded 1995 · Director: Gideon Kiplangat (Koita) · Motto: TWAF
-    </div>
-  </div>
-</footer>
-
-<!-- ================= REDIRECT NOTICE ================= -->
-<div class="redirect-notice" id="redirectNotice">
-  <span class="spinner"></span>
-  <span>Taking you to <span id="redirectTarget">membership</span>…</span>
 </div>
 
 <script>
-  /* ---------- Mobile menu ---------- */
-  const toggle = document.getElementById('menuToggle');
-  const links = document.getElementById('navLinks');
-  toggle.addEventListener('click', () => links.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
-
-  /* ---------- Year ---------- */
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  /* ---------- Live member count ---------- */
-  (function(){
-    try {
-      const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
-      const approved = users.filter(u => u.status === 'approved').length;
-      const el = document.getElementById('memberCount');
-      if (el) el.textContent = approved;
-    } catch(e){}
-  })();
-
-  /* ---------- Reveal on scroll ---------- */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  /* =========================================================
-     🔁 SMART AUTO-REDIRECT
-     ---------------------------------------------------------
-     1) Logged-in approved member  → members.html
-     2) Returning visitor (seen home before) → membership.html
-     3) First-time visitor → stays on home page
-
-     To FORCE the home page (bypass redirect):
-       add  ?home=1  to the URL → index.html?home=1
-     ========================================================= */
-  (function autoRedirect(){
-    // Allow bypass via ?home=1
-    if (window.location.search.indexOf('home=1') !== -1){
-      localStorage.removeItem('kgg_seen_home');
-      return; // stay on home page
-    }
-
-    // 1. Logged-in approved member → members directory
-    let session = null;
-    try { session = JSON.parse(localStorage.getItem('kgg_session') || 'null'); } catch(e){}
-    if (session && session.status === 'approved'){
-      showRedirectNotice('members');
-      setTimeout(() => { window.location.replace('members.html'); }, 1200);
-      return;
-    }
-
-    // 2. Returning visitor → membership page
-    if (localStorage.getItem('kgg_seen_home') === 'yes'){
-      showRedirectNotice('membership');
-      setTimeout(() => { window.location.replace('membership.html'); }, 1200);
-      return;
-    }
-
-    // 3. First-time visitor → remember them, stay on home page
-    localStorage.setItem('kgg_seen_home', 'yes');
-  })();
-
-  function showRedirectNotice(target){
-    const notice = document.getElementById('redirectNotice');
-    const label  = document.getElementById('redirectTarget');
-    if (notice && label){
-      label.textContent = target;
-      notice.classList.add('show');
-    }
-  }
 </script>
 </body>
 </html>
