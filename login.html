@@ -627,4 +627,86 @@ $('#loginForm').addEventListener('submit', async e => {
 $('#adminLink').addEventListener('click', async e => {
   e.preventDefault();
   const pass = prompt('Enter admin passcode:');
-  if (pass !== ADMIN_PASSCODE) { alert('Wrong passcode.'
+  if (pass !== ADMIN_PASSCODE) { alert('Wrong passcode.'); return; }
+  $('#adminOverlay').classList.add('open');
+  await renderAdminList();
+});
+$('#adminClose').addEventListener('click', () => $('#adminOverlay').classList.remove('open'));
+
+async function renderAdminList(){
+  const users = await API.getAllUsers();
+  const list = $('#adminList');
+
+  if (users.length === 0){
+    list.innerHTML = '<p style="color:var(--muted);font-size:13px">No members yet. 🎉</p>';
+    return;
+  }
+
+  const order = { pending:0, approved:1, rejected:2 };
+  const sorted = users.slice().sort((a,b) => {
+    const o = (order[a.status] ?? 3) - (order[b.status] ?? 3);
+    if (o !== 0) return o;
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  });
+
+  const statusLabel = {
+    pending:  '⏳ Pending',
+    approved: '✅ Approved',
+    rejected: '❌ Rejected'
+  };
+
+  list.innerHTML = '<ul class="admin-list">' + sorted.map(u => {
+    const actions = [];
+    if (u.status === 'pending'){
+      actions.push(`<button class="btn-approve" data-act="approved" data-id="${u.id}">✅ Approve</button>`);
+      actions.push(`<button class="btn-reject"  data-act="rejected" data-id="${u.id}">❌ Reject</button>`);
+    }
+    if (u.status === 'approved'){
+      actions.push(`<button class="btn-reject"  data-act="rejected" data-id="${u.id}">❌ Revoke</button>`);
+    }
+    if (u.status === 'rejected'){
+      actions.push(`<button class="btn-approve" data-act="approved" data-id="${u.id}">✅ Approve</button>`);
+    }
+    actions.push(`<button class="btn-remove" data-remove="${u.id}" data-name="${escapeAttr(u.name || u.email)}">🗑️ Remove</button>`);
+
+    return `
+      <li class="admin-item">
+        <div class="name">
+          ${escapeHtml(u.name || u.email)}
+          <span class="status-tag ${u.status}">${statusLabel[u.status] || u.status}</span>
+        </div>
+        <div class="meta">
+          📧 ${escapeHtml(u.email)}<br>
+          📅 Year: ${u.yearInitiated || '—'} &nbsp;·&nbsp; 📍 ${escapeHtml(u.location || '—')}<br>
+          🍲 Fed by: ${escapeHtml(u.feeder || '—')}
+        </div>
+        <div class="actions">${actions.join('')}</div>
+      </li>
+    `;
+  }).join('') + '</ul>';
+
+  list.querySelectorAll('button[data-act]').forEach(b => {
+    b.addEventListener('click', async () => {
+      await API.setUserStatus(b.dataset.id, b.dataset.act);
+      await renderAdminList();
+    });
+  });
+
+  list.querySelectorAll('button[data-remove]').forEach(b => {
+    b.addEventListener('click', async () => {
+      const id = b.dataset.remove;
+      const name = b.dataset.name || 'this member';
+      if (!confirm('Remove "' + name + '" permanently?\n\nThis cannot be undone.')) return;
+      await API.deleteUser(id);
+      await renderAdminList();
+    });
+  });
+}
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
