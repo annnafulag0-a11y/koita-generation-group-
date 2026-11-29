@@ -121,19 +121,33 @@
   .footer-note{text-align:center;font-size:11.5px;color:#5e6788;padding:0 24px 20px;line-height:1.5}
   .spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(11,16,32,.3);border-top-color:#0b1020;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-2px;margin-right:8px}
   @keyframes rot{to{transform:rotate(360deg)}}
-  .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+
+  /* ---------- ADMIN MODAL ---------- */
+  .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
   .admin-overlay.open{display:flex}
-  .admin-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto}
+  .admin-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto}
   .admin-box h3{font-size:17px;margin-bottom:14px;color:var(--accent-2)}
   .admin-box .close{float:right;cursor:pointer;font-size:20px;color:var(--muted);border:none;background:none}
   .admin-list{list-style:none;margin-top:14px;display:grid;gap:10px}
   .admin-item{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px}
-  .admin-item .name{font-weight:700;color:var(--text);font-size:14px}
-  .admin-item .meta{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.6}
-  .admin-item .actions{display:flex;gap:8px;margin-top:10px}
-  .admin-item .actions button{padding:7px 14px;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font)}
+  .admin-item .name{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--text);font-size:14px}
+  .admin-item .meta{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.7}
+  .status-tag{font-size:10.5px;padding:3px 9px;border-radius:999px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+  .status-tag.pending{background:rgba(245,179,1,.15);color:var(--accent-2);border:1px solid rgba(245,179,1,.35)}
+  .status-tag.approved{background:rgba(61,220,151,.15);color:#3ddc97;border:1px solid rgba(61,220,151,.35)}
+  .status-tag.rejected{background:rgba(255,92,122,.15);color:#ff5c7a;border:1px solid rgba(255,92,122,.35)}
+  .admin-item .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .admin-item .actions button{
+    padding:7px 14px;border:none;border-radius:8px;
+    font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font);
+    transition:.2s;
+  }
   .btn-approve{background:#3ddc97;color:#0b1020}
+  .btn-approve:hover{background:#5ae8ac}
   .btn-reject{background:#ff5c7a;color:#fff}
+  .btn-reject:hover{background:#ff7790}
+  .btn-remove{background:rgba(255,92,122,.14);color:#ff5c7a;border:1px solid rgba(255,92,122,.35)}
+  .btn-remove:hover{background:rgba(255,92,122,.3)}
   .admin-link{display:block;text-align:center;margin-top:6px;font-size:11px;color:#3a4266;text-decoration:none}
   .admin-link:hover{color:var(--accent-2)}
 </style>
@@ -245,7 +259,7 @@
 <div class="admin-overlay" id="adminOverlay">
   <div class="admin-box">
     <button class="close" id="adminClose">✕</button>
-    <h3>🔐 Admin — Pending Requests</h3>
+    <h3>🔐 Admin — Manage Members</h3>
     <div id="adminList"><p style="color:var(--muted);font-size:13px">Loading…</p></div>
   </div>
 </div>
@@ -355,7 +369,6 @@ const API = {
     }
     localStorage.setItem('kgg_session', JSON.stringify(user));
 
-    // Notify admin chat of the sign-in
     try {
       await API.sendTelegram(
         '🔐 Member signed in\n\n' +
@@ -396,6 +409,29 @@ const API = {
     } catch(e){}
 
     return users[i];
+  },
+
+  /* --------------------------------------------------------------
+     NEW: permanently remove a member
+     -------------------------------------------------------------- */
+  async deleteUser(id){
+    const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
+    const user = users.find(u => u.id === id);
+    if (!user) throw new Error('User not found.');
+
+    const remaining = users.filter(u => u.id !== id);
+    localStorage.setItem('kgg_users', JSON.stringify(remaining));
+
+    try {
+      await API.sendTelegram(
+        '🗑️ Member removed\n\n' +
+        '👤 ' + user.name + '\n' +
+        '📧 ' + user.email + '\n' +
+        '🕒 ' + new Date().toLocaleString()
+      );
+    } catch(e){}
+
+    return { ok:true };
   }
 };
 
@@ -428,6 +464,14 @@ function switchTab(tab){
 $$('#tabs button').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 $$('[data-switch]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); switchTab(a.dataset.switch); }));
 
+function escapeHtml(s){
+  return String(s || '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeAttr(s){
+  return String(s || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 /* =====================================================================
    STATUS SCREEN
    ===================================================================== */
@@ -458,10 +502,10 @@ function renderStatus(user){
   if (user.name || user.yearInitiated || user.location || user.feeder){
     sum.style.display = 'block';
     sum.innerHTML =
-      '<div class="rowline"><span>Full Name</span><strong>' + (user.name||'—') + '</strong></div>' +
+      '<div class="rowline"><span>Full Name</span><strong>' + escapeHtml(user.name||'—') + '</strong></div>' +
       '<div class="rowline"><span>Year of Initiation</span><strong>' + (user.yearInitiated||'—') + '</strong></div>' +
-      '<div class="rowline"><span>Location</span><strong>' + (user.location||'—') + '</strong></div>' +
-      '<div class="rowline"><span>Fed / Cared by</span><strong>' + (user.feeder||'—') + '</strong></div>';
+      '<div class="rowline"><span>Location</span><strong>' + escapeHtml(user.location||'—') + '</strong></div>' +
+      '<div class="rowline"><span>Fed / Cared by</span><strong>' + escapeHtml(user.feeder||'—') + '</strong></div>';
   } else sum.style.display = 'none';
 
   icon.className = 'status-icon ' + status;
@@ -578,55 +622,9 @@ $('#loginForm').addEventListener('submit', async e => {
 });
 
 /* =====================================================================
-   ADMIN PANEL
+   ADMIN PANEL — manage all members (approve / reject / revoke / REMOVE)
    ===================================================================== */
 $('#adminLink').addEventListener('click', async e => {
   e.preventDefault();
   const pass = prompt('Enter admin passcode:');
-  if (pass !== ADMIN_PASSCODE) { alert('Wrong passcode.'); return; }
-  $('#adminOverlay').classList.add('open');
-  await renderAdminList();
-});
-$('#adminClose').addEventListener('click', () => $('#adminOverlay').classList.remove('open'));
-
-async function renderAdminList(){
-  const users = await API.getAllUsers();
-  const pending = users.filter(u => u.status === 'pending');
-  const list = $('#adminList');
-
-  if (pending.length === 0){
-    list.innerHTML = '<p style="color:var(--muted);font-size:13px">No pending requests. 🎉</p>';
-    return;
-  }
-
-  list.innerHTML = '<ul class="admin-list">' + pending.map(u => `
-    <li class="admin-item">
-      <div class="name">${u.name || u.email}</div>
-      <div class="meta">
-        📧 ${u.email}<br>
-        📅 Year: ${u.yearInitiated}<br>
-        📍 Location: ${u.location}<br>
-        🍲 Fed by: ${u.feeder}
-      </div>
-      <div class="actions">
-        <button class="btn-approve" data-act="approved" data-id="${u.id}">✅ Approve</button>
-        <button class="btn-reject"  data-act="rejected" data-id="${u.id}">❌ Reject</button>
-      </div>
-    </li>
-  `).join('') + '</ul>';
-
-  list.querySelectorAll('button[data-act]').forEach(b => {
-    b.addEventListener('click', async () => {
-      await API.setUserStatus(b.dataset.id, b.dataset.act);
-      await renderAdminList();
-    });
-  });
-}
-
-/* =====================================================================
-   INIT
-   ===================================================================== */
-$('#year').textContent = new Date().getFullYear();
-</script>
-</body>
-  </html>
+  if (pass !== ADMIN_PASSCODE) { alert('Wrong passcode.'
