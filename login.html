@@ -3,430 +3,413 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>K.G.G — Log In</title>
+<title>Koita Generation Group (K.G.G) — Founded 1995</title>
+<meta name="description" content="Koita Generation Group (K.G.G) — A fellowship of church-initiated men, founded in 1995 under Director Gideon Kiplangat (Koita). Motto: TWAF.">
 <style>
   :root{
-    --bg:#0b1020;--card:#141b33;--card-2:#1b2445;
+    --bg:#0b1020;--bg-2:#0f1630;--card:#141b33;--card-2:#1b2445;
     --accent:#f5b301;--accent-2:#ffd75e;--text:#eef2ff;--muted:#9aa4c7;
-    --danger:#ff5c7a;--success:#3ddc97;--border:rgba(255,255,255,0.08);
-    --radius:16px;--font:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    --border:rgba(255,255,255,0.08);--radius:18px;
+    --font:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    --max:1160px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:var(--font);
-    background:radial-gradient(circle at 20% 0%,#1b2445 0%,#0b1020 55%) fixed;
-    color:var(--text);min-height:100vh;display:flex;
-    align-items:center;justify-content:center;padding:28px 16px;
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+
+  /* ================= NAVBAR ================= */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(11,16,32,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
   }
-  .app{
-    width:100%;max-width:440px;
-    background:linear-gradient(180deg,var(--card) 0%,var(--card-2) 100%);
-    border:1px solid var(--border);border-radius:var(--radius);
-    box-shadow:0 25px 60px rgba(0,0,0,.45);overflow:hidden;
-    animation:fadeIn .5s ease;
-  }
-  @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .top-back{display:flex;align-items:center;gap:8px;padding:14px 22px 0;font-size:13px;color:var(--muted)}
-  .top-back a{color:var(--accent-2);text-decoration:none;font-weight:600}
-  .brand{text-align:center;padding:24px 24px 10px}
-  .logo{
-    width:64px;height:64px;margin:0 auto 12px;border-radius:50%;
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{
+    width:44px;height:44px;border-radius:50%;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:20px;color:#0b1020;letter-spacing:1px;
-    box-shadow:0 8px 24px rgba(245,179,1,.35);
+    font-weight:800;font-size:14px;color:#0b1020;letter-spacing:.5px;
+    box-shadow:0 6px 18px rgba(245,179,1,.35);flex-shrink:0;
   }
-  .brand h1{font-size:19px;font-weight:700;letter-spacing:.4px}
-  .brand p{font-size:12.5px;color:var(--muted);margin-top:4px}
-  .panel{padding:20px 24px 26px}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.3px}
-  .field input{
-    width:100%;padding:13px 14px;border-radius:11px;
-    background:rgba(255,255,255,.05);border:1px solid var(--border);
-    color:var(--text);font-size:14.5px;font-family:var(--font);
-    transition:.2s;outline:none;
+  .brand .name{font-size:15px;font-weight:700;line-height:1.15}
+  .brand .name small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.4px;margin-top:2px}
+  .nav-links{display:flex;align-items:center;gap:8px}
+  .nav-links a{padding:9px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);transition:.2s}
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  .btn-cta{
+    padding:10px 20px !important;border-radius:10px !important;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)) !important;
+    color:#0b1020 !important;font-weight:700 !important;
+    box-shadow:0 6px 18px rgba(245,179,1,.3);
   }
-  .field input:focus{
-    border-color:var(--accent);background:rgba(245,179,1,.06);
-    box-shadow:0 0 0 3px rgba(245,179,1,.15);
+  .btn-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(245,179,1,.4)}
+  .menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:20px;padding:8px 12px;border-radius:9px;cursor:pointer}
+  @media (max-width:820px){
+    .nav-links{position:fixed;top:70px;right:0;left:0;flex-direction:column;align-items:stretch;gap:4px;background:var(--bg-2);padding:16px 22px;border-bottom:1px solid var(--border);transform:translateY(-120%);transition:.3s ease;z-index:99}
+    .nav-links.open{transform:translateY(0)}
+    .nav-links a{padding:12px 14px}
+    .menu-toggle{display:block}
   }
-  .field input::placeholder{color:#5e6788}
-  .btn{
-    width:100%;padding:14px;border:none;border-radius:12px;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    color:#0b1020;font-weight:700;font-size:15px;cursor:pointer;
-    transition:.25s;font-family:var(--font);letter-spacing:.3px;margin-top:8px;
-  }
-  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(245,179,1,.35)}
-  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
-  .msg{font-size:13px;margin-top:14px;padding:11px 14px;border-radius:10px;display:none;line-height:1.5}
-  .msg.show{display:block}
-  .msg.error{background:rgba(255,92,122,.12);color:var(--danger);border:1px solid rgba(255,92,122,.3)}
-  .msg.success{background:rgba(61,220,151,.12);color:var(--success);border:1px solid rgba(61,220,151,.3)}
-  .msg.info{background:rgba(245,179,1,.1);color:var(--accent-2);border:1px solid rgba(245,179,1,.28)}
-  .small-link{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
-  .small-link a{color:var(--accent-2);text-decoration:none;font-weight:600}
-  .footer-note{text-align:center;font-size:11.5px;color:#5e6788;padding:0 24px 20px;line-height:1.5}
-  .spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(11,16,32,.3);border-top-color:#0b1020;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-2px;margin-right:8px}
-  @keyframes rot{to{transform:rotate(360deg)}}
 
-  /* ---- Pending / Rejected status view ---- */
-  .status-screen{padding:36px 24px;text-align:center;display:none}
-  .status-screen.active{display:block;animation:fadeIn .4s ease}
-  .status-icon{
-    width:76px;height:76px;margin:0 auto 18px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:34px;
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;padding:90px 0 100px;
+    background:
+      radial-gradient(circle at 15% 10%,rgba(245,179,1,.14),transparent 45%),
+      radial-gradient(circle at 90% 90%,rgba(255,215,94,.08),transparent 50%),
+      linear-gradient(180deg,var(--bg-2),var(--bg));
+    overflow:hidden;
   }
-  .status-icon.pending{background:rgba(245,179,1,.14);color:var(--accent-2);border:2px solid rgba(245,179,1,.35);animation:pulse 1.8s infinite}
-  .status-icon.approved{background:rgba(61,220,151,.14);color:var(--success);border:2px solid rgba(61,220,151,.35)}
-  .status-icon.rejected{background:rgba(255,92,122,.14);color:var(--danger);border:2px solid rgba(255,92,122,.35)}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.35)}50%{box-shadow:0 0 0 14px rgba(245,179,1,0)}}
-  .status-screen h2{font-size:19px;margin-bottom:8px}
-  .status-screen p{font-size:13.5px;color:var(--muted);line-height:1.6;max-width:320px;margin:0 auto}
-  .status-screen .email-pill{
-    display:inline-block;margin-top:14px;padding:6px 14px;border-radius:20px;
-    background:rgba(255,255,255,.06);border:1px solid var(--border);
-    font-size:13px;color:var(--accent-2);font-weight:600;
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at center,black 20%,transparent 75%);
+    pointer-events:none;
   }
-  .status-screen .btn{margin-top:24px}
-  .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
-  .admin-overlay.open{display:flex}
-  .admin-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto}
-  .admin-box h3{font-size:17px;margin-bottom:14px;color:var(--accent-2)}
-  .admin-box .close{float:right;cursor:pointer;font-size:20px;color:var(--muted);border:none;background:none}
-  .admin-list{list-style:none;margin-top:14px;display:grid;gap:10px}
-  .admin-item{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px}
-  .admin-item .name{font-weight:700;color:var(--text);font-size:14px}
-  .admin-item .meta{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.6}
-  .admin-item .actions{display:flex;gap:8px;margin-top:10px}
-  .admin-item .actions button{padding:7px 14px;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font)}
-  .btn-approve{background:#3ddc97;color:#0b1020}
-  .btn-reject{background:#ff5c7a;color:#fff}
-  .admin-link{display:block;text-align:center;margin-top:6px;font-size:11px;color:#3a4266;text-decoration:none}
-  .admin-link:hover{color:var(--accent-2)}
+  .hero-inner{position:relative;text-align:center;max-width:820px;margin:0 auto}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.35);color:var(--accent-2);font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(245,179,1,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,179,1,.5)}50%{box-shadow:0 0 0 8px rgba(245,179,1,0)}}
+  .hero h1{font-size:clamp(32px,5.6vw,58px);font-weight:800;line-height:1.08;letter-spacing:-1px;margin:22px 0 16px}
+  .hero h1 .accent{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:620px;margin:0 auto}
+  .motto-pill{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--border);font-size:14px;color:var(--muted)}
+  .motto-pill strong{color:var(--accent-2);font-weight:800;letter-spacing:2px;font-size:15px}
+  .hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-weight:700;font-size:15px;transition:.25s;border:1px solid transparent;cursor:pointer;font-family:var(--font)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b1020;box-shadow:0 10px 26px rgba(245,179,1,.32)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(245,179,1,.45)}
+  .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+
+  /* ================= STATS ================= */
+  .stats{position:relative;margin-top:-46px;z-index:5}
+  .stats-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    background:linear-gradient(180deg,var(--card),var(--card-2));
+    border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 20px;box-shadow:0 25px 60px rgba(0,0,0,.45);
+  }
+  .stat{text-align:center;padding:6px}
+  .stat .num{font-size:clamp(22px,3.4vw,32px);font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+  .stat .lbl{font-size:12.5px;color:var(--muted);margin-top:4px;letter-spacing:.4px}
+  @media (max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}}
+
+  /* ================= SECTIONS ================= */
+  section{padding:90px 0}
+  .section-head{max-width:680px;margin:0 auto 52px;text-align:center}
+  .eyebrow{color:var(--accent-2);font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+  .section-head h2{font-size:clamp(26px,3.8vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.5px}
+  .section-head p{color:var(--muted);margin-top:12px;font-size:15.5px}
+
+  /* ================= ABOUT ================= */
+  .about{background:linear-gradient(180deg,var(--bg),var(--bg-2))}
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:34px}}
+  .about-visual{position:relative;padding:32px;border-radius:var(--radius);background:linear-gradient(160deg,var(--card-2),var(--card));border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden}
+  .about-visual::after{content:'1995';position:absolute;right:-14px;bottom:-40px;font-size:180px;font-weight:900;color:rgba(245,179,1,.06);line-height:1;letter-spacing:-8px;pointer-events:none}
+  .about-visual .founder{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+  .founder-avatar{width:64px;height:64px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#0b1020;font-size:20px;box-shadow:0 8px 22px rgba(245,179,1,.35)}
+  .founder h4{font-size:16px;font-weight:700}
+  .founder p{font-size:13px;color:var(--muted);margin-top:2px}
+  .about-visual .quote{margin-top:24px;padding-top:22px;border-top:1px dashed var(--border);font-size:15px;color:var(--text);font-style:italic;position:relative;z-index:1}
+  .about-visual .quote span{color:var(--accent-2);font-weight:800;font-style:normal}
+  .about-text p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
+  .about-text p strong{color:var(--text);font-weight:700}
+  .about-points{list-style:none;margin-top:24px;display:grid;gap:12px}
+  .about-points li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--text)}
+  .about-points .check{width:22px;height:22px;border-radius:50%;flex-shrink:0;background:rgba(61,220,151,.14);border:1px solid rgba(61,220,151,.4);color:#3ddc97;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;margin-top:2px}
+
+  /* ================= VALUES ================= */
+  .values{background:var(--bg-2)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.cards{grid-template-columns:1fr}}
+  .card{padding:30px 26px;border-radius:var(--radius);background:linear-gradient(160deg,var(--card),var(--card-2));border:1px solid var(--border);transition:.3s;position:relative;overflow:hidden}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:left;transition:.35s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.4);border-color:rgba(245,179,1,.25)}
+  .card:hover::before{transform:scaleX(1)}
+  .card .icon{width:52px;height:52px;border-radius:14px;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.28);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
+  .card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+  .card p{font-size:14px;color:var(--muted)}
+
+  /* ================= MOTTO ================= */
+  .motto-band{background:radial-gradient(circle at 20% 50%,rgba(245,179,1,.14),transparent 60%),linear-gradient(135deg,var(--card-2),var(--card));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:70px 0;text-align:center}
+  .motto-band .label{font-size:12.5px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-weight:700}
+  .motto-band .word{font-size:clamp(48px,10vw,110px);font-weight:900;letter-spacing:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;margin:14px 0 10px}
+  .motto-band .sub{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto}
+
+  /* ================= JOIN ================= */
+  .join{padding:100px 0}
+  .join-card{position:relative;text-align:center;padding:64px 34px;border-radius:26px;background:radial-gradient(circle at 50% 0%,rgba(245,179,1,.16),transparent 60%),linear-gradient(180deg,var(--card-2),var(--card));border:1px solid rgba(245,179,1,.22);box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden}
+  .join-card h2{font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.5px}
+  .join-card p{color:var(--muted);max-width:540px;margin:14px auto 0;font-size:15.5px}
+  .join-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .join-note{margin-top:22px;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+  .join-note .shield{color:#3ddc97}
+
+  /* ================= FOOTER ================= */
+  footer{background:var(--bg);border-top:1px solid var(--border);padding:56px 0 26px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+  @media (max-width:780px){.footer-grid{grid-template-columns:1fr;gap:30px}}
+  .footer-brand p{color:var(--muted);font-size:14px;margin-top:14px;max-width:340px}
+  .footer-col h5{font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:14px}
+  .footer-col a{display:block;color:var(--muted);font-size:14px;padding:5px 0;transition:.2s}
+  .footer-col a:hover{color:var(--text)}
+  .footer-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--border);text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .footer-bottom strong{color:var(--text)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
 
-<div class="app">
-  <div class="top-back"><a href="index.html">← Back to Home</a></div>
-
-  <div class="brand">
-    <div class="logo">KGG</div>
-    <h1>Koita Generation Group</h1>
-    <p>Member Login</p>
-  </div>
-
-  <!-- ============ LOGIN FORM ============ -->
-  <div class="panel" id="loginPanel">
-    <form id="loginForm" novalidate>
-      <div class="field">
-        <label for="li-email">Email Address</label>
-        <input type="email" id="li-email" placeholder="you@example.com" required autocomplete="email">
+<!-- ================= NAVBAR ================= -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <div class="logo">KGG</div>
+      <div class="name">
+        Koita Generation Group
+        <small>Founded 1995 · Motto: TWAF</small>
       </div>
-      <div class="field">
-        <label for="li-pass">Password</label>
-        <input type="password" id="li-pass" placeholder="Your password" required autocomplete="current-password">
-      </div>
-      <button type="submit" class="btn" id="loginBtn">Log In</button>
-      <div class="msg" id="loginMsg"></div>
-    </form>
-    <div class="small-link">Not a member yet? <a href="membership.html">Request Access</a></div>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#values">Our Pillars</a>
+      <a href="#motto">Motto</a>
+      <a href="members.html">Members</a>
+      <a href="membership.html" class="btn-cta">Join / Log In</a>
+    </nav>
   </div>
+</header>
 
-  <!-- ============ STATUS SCREEN (pending / rejected) ============ -->
-  <div class="status-screen" id="statusScreen">
-    <div class="status-icon pending" id="statusIcon">⏳</div>
-    <h2 id="statusTitle">Awaiting Approval</h2>
-    <p id="statusText"></p>
-    <div class="email-pill" id="statusEmail"></div>
-    <button class="btn" id="statusAction">Check Status Again</button>
-    <div class="msg info show" style="margin-top:18px;text-align:left" id="statusHint">
-      💡 Your request is with the K.G.G admin team. Tap <strong>Check Status Again</strong> after a few minutes.
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="badge"><span class="dot"></span> Established 1995</div>
+    <h1>Koita Generation Group<br><span class="accent">(K.G.G)</span></h1>
+    <p class="lead">
+      A brotherhood of men initiated in the Church — united by faith, tradition,
+      and a shared commitment to grow together under the motto <strong>TWAF</strong>.
+    </p>
+    <div class="motto-pill">Our Motto <strong>TWAF</strong></div>
+    <div class="hero-cta">
+      <a href="membership.html" class="btn btn-primary">Request Membership →</a>
+      <a href="#about" class="btn btn-ghost">Learn More</a>
     </div>
   </div>
+</section>
 
-  <div class="footer-note">
-    © <span id="year"></span> Koita Generation Group (K.G.G) · Motto: TWAF
-    <a href="#" class="admin-link" id="adminLink">🔐 Admin</a>
+<!-- ================= STATS ================= -->
+<div class="container stats">
+  <div class="stats-grid">
+    <div class="stat"><div class="num">1995</div><div class="lbl">Year Founded</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">Founding Director</div></div>
+    <div class="stat"><div class="num">TWAF</div><div class="lbl">Our Motto</div></div>
+    <div class="stat"><div class="num" id="memberCount">0</div><div class="lbl">Members</div></div>
   </div>
 </div>
 
-<!-- ============ ADMIN MODAL ============ -->
-<div class="admin-overlay" id="adminOverlay">
-  <div class="admin-box">
-    <button class="close" id="adminClose">✕</button>
-    <h3>🔐 Admin — Pending Requests</h3>
-    <div id="adminList"><p style="color:var(--muted);font-size:13px">Loading…</p></div>
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">About K.G.G</div>
+      <h2>A legacy of faith &amp; brotherhood since 1995</h2>
+      <p>Built on church initiation, guided by a clear mission, and led from the very beginning by a dedicated director.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="founder">
+          <div class="founder-avatar">GK</div>
+          <div>
+            <h4>Director Gideon Kiplangat</h4>
+            <p>Known as “Koita” · Founder &amp; Director</p>
+          </div>
+        </div>
+        <div class="quote">
+          “We are men initiated in the Church — bound by faith, respect, and
+          the commitment to lift one another. Our motto is <span>TWAF</span>.”
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <p>
+          <strong>Koita Generation Group (K.G.G)</strong> was founded in
+          <strong>1995</strong> under the leadership of
+          <strong>Director Gideon Kiplangat</strong>, fondly known as
+          <strong>Koita</strong>.
+        </p>
+        <p>
+          K.G.G is a group exclusively for <strong>men who were initiated in the
+          Church</strong>. It is a fellowship where faith and tradition meet —
+          a place where men are encouraged to grow spiritually, support one
+          another, and carry forward the values passed down by previous
+          generations.
+        </p>
+        <p>
+          Since its founding, the group has remained guided by its motto
+          <strong>TWAF</strong> — the bond that defines our identity and
+          the spirit we carry together.
+        </p>
+        <ul class="about-points">
+          <li><span class="check">✓</span> Founded in 1995 — decades of tradition</li>
+          <li><span class="check">✓</span> Led by Director Gideon Kiplangat (Koita)</li>
+          <li><span class="check">✓</span> A fellowship for church-initiated men</li>
+          <li><span class="check">✓</span> Guided by the motto TWAF</li>
+        </ul>
+      </div>
+    </div>
   </div>
-</div>
+</section>
+
+<!-- ================= VALUES ================= -->
+<section class="values" id="values">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Pillars</div>
+      <h2>What we stand for</h2>
+      <p>The values that define every member of Koita Generation Group.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="icon">⛪</div>
+        <h3>Faith First</h3>
+        <p>We are men initiated in the Church. Our faith is the foundation of every gathering, decision, and relationship.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🤝</div>
+        <h3>Brotherhood</h3>
+        <p>We stand together. Members support one another through life, faith, and generations — as one family.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🕊️</div>
+        <h3>Respect &amp; Tradition</h3>
+        <p>We honour the traditions of our elders and carry them forward with dignity, discipline, and integrity.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🌱</div>
+        <h3>Growth</h3>
+        <p>We encourage every member to grow spiritually, personally, and communally for the good of the group.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🔗</div>
+        <h3>TWAF Spirit</h3>
+        <p>Our motto — TWAF — is the bond that unites us. It is lived, not just spoken.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon">👑</div>
+        <h3>Legacy</h3>
+        <p>Founded in 1995 under Director Gideon Kiplangat (Koita), K.G.G continues to build a legacy for future generations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOTTO ================= -->
+<section class="motto-band" id="motto">
+  <div class="container reveal">
+    <div class="label">The Motto of K.G.G</div>
+    <div class="word">TWAF</div>
+    <p class="sub">The word that has bound the men of Koita Generation Group since 1995.</p>
+  </div>
+</section>
+
+<!-- ================= JOIN ================= -->
+<section class="join" id="join">
+  <div class="container">
+    <div class="join-card reveal">
+      <h2>Become a Member of K.G.G</h2>
+      <p>
+        Membership is by request and approval. Sign up with your email and
+        password, and our admin team will review your request before you gain
+        access.
+      </p>
+      <div class="join-cta">
+        <a href="membership.html" class="btn btn-primary">Request Membership →</a>
+        <a href="membership.html" class="btn btn-ghost">Already a Member? Log In</a>
+      </div>
+      <div class="join-note">
+        <span class="shield">🛡️</span> All requests are reviewed and approved by the K.G.G admin team.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <div class="logo">KGG</div>
+          <div class="name">
+            Koita Generation Group
+            <small>Founded 1995 · Motto: TWAF</small>
+          </div>
+        </a>
+        <p>
+          A brotherhood of men initiated in the Church, founded in 1995 under
+          Director Gideon Kiplangat (Koita).
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#about">About K.G.G</a>
+        <a href="#values">Our Pillars</a>
+        <a href="#motto">Motto</a>
+        <a href="members.html">Members</a>
+      </div>
+      <div class="footer-col">
+        <h5>Membership</h5>
+        <a href="membership.html">Request Access</a>
+        <a href="membership.html">Log In</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> <strong>Koita Generation Group (K.G.G)</strong>. All rights reserved.<br>
+      Founded 1995 · Director: Gideon Kiplangat (Koita) · Motto: TWAF
+    </div>
+  </div>
+</footer>
 
 <script>
-/* =====================================================================
-   🔑 TELEGRAM CONFIG — PASTE YOUR VALUES HERE
-   ===================================================================== */
-const TELEGRAM_CONFIG = {
-  BOT_TOKEN: '9115048602:AAHye-ytfADb7RtLqC549PX1g49w3X_LoVA',
-  CHAT_ID:   '8094482230'
-};
+  /* ---------- Mobile menu ---------- */
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
-/* Admin passcode — change this */
-const ADMIN_PASSCODE = 'kgg1995';
+  /* ---------- Year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-/* =====================================================================
-   API LAYER
-   ===================================================================== */
-const API = {
-
-  /* ---- Send any message to the admin Telegram chat ---- */
-  async sendTelegram(text){
-    const url = 'https://api.telegram.org/bot' +
-      TELEGRAM_CONFIG.BOT_TOKEN + '/sendMessage';
-
-    const resp = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: TELEGRAM_CONFIG.CHAT_ID,
-        text: text
-      })
-    });
-    const data = await resp.json();
-    if (!data.ok) throw new Error(data.description || 'Telegram error');
-    return data;
-  },
-
-  /* ---- Notify admins when a member logs in ---- */
-  async notifyLogin(user){
-    const text =
-      '🔐 K.G.G member logged in\n\n' +
-      '👤 ' + user.name + '\n' +
-      '📧 ' + user.email + '\n' +
-      '📅 Year Initiated: ' + (user.yearInitiated || '—') + '\n' +
-      '📍 Location: ' + (user.location || '—') + '\n' +
-      '🕒 ' + new Date().toLocaleString();
-
-    try { await API.sendTelegram(text); }
-    catch (e) { console.warn('Telegram notify failed:', e); }
-  },
-
-  /* ---- Login ---- */
-  async login(email, password){
-    const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
-    const user = users.find(u => u.email === email);
-    if (!user || user.password !== password) throw new Error('Invalid email or password.');
-
-    if (user.status === 'pending'){
-      const err = new Error('Your account is still awaiting admin approval.');
-      err.code = 'PENDING'; err.user = user; throw err;
-    }
-    if (user.status === 'rejected'){
-      const err = new Error('Your membership request was rejected. Contact the admin.');
-      err.code = 'REJECTED'; err.user = user; throw err;
-    }
-
-    localStorage.setItem('kgg_session', JSON.stringify(user));
-
-    // Notify admin chat of the login (fire & forget)
-    API.notifyLogin(user);
-
-    return { ok:true, user };
-  },
-
-  /* ---- Status check ---- */
-  async checkStatus(email){
-    const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
-    const user = users.find(u => u.email === email);
-    if (!user) throw new Error('Account not found.');
-    return { ok:true, status:user.status, user };
-  },
-
-  /* ---- Admin helpers ---- */
-  async getAllUsers(){
-    return JSON.parse(localStorage.getItem('kgg_users') || '[]');
-  },
-  async setUserStatus(id, status){
-    const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
-    const i = users.findIndex(u => u.id === id);
-    if (i === -1) throw new Error('User not found.');
-    users[i].status = status;
-    localStorage.setItem('kgg_users', JSON.stringify(users));
-
-    // Notify admin chat of the decision
+  /* ---------- Live member count ---------- */
+  (function(){
     try {
-      await API.sendTelegram(
-        (status === 'approved' ? '✅ Approved: ' : '❌ Rejected: ') +
-        users[i].name + ' (' + users[i].email + ')'
-      );
-    } catch(e){ /* ignore */ }
+      const users = JSON.parse(localStorage.getItem('kgg_users') || '[]');
+      const approved = users.filter(u => u.status === 'approved').length;
+      const el = document.getElementById('memberCount');
+      if (el) el.textContent = approved;
+    } catch(e){}
+  })();
 
-    return users[i];
-  }
-};
-
-/* =====================================================================
-   UI HELPERS
-   ===================================================================== */
-const $ = s => document.querySelector(s);
-const $$ = s => document.querySelectorAll(s);
-
-function showMsg(el, text, type='error'){ el.textContent = text; el.className = 'msg show ' + type; }
-function hideMsg(el){ el.className = 'msg'; }
-function setLoading(btn, loading, label){
-  if (loading){
-    btn.dataset.label = btn.textContent;
-    btn.innerHTML = '<span class="spin"></span>' + (label || 'Please wait…');
-    btn.disabled = true;
-  } else {
-    btn.textContent = btn.dataset.label || label || 'Submit';
-    btn.disabled = false;
-  }
-}
-
-/* =====================================================================
-   STATUS SCREEN
-   ===================================================================== */
-let statusEmail = null;
-
-function showStatusScreen(user){
-  statusEmail = user.email;
-  $('#loginPanel').style.display = 'none';
-  $('#statusScreen').classList.add('active');
-  $('#statusEmail').textContent = user.email;
-  renderStatus(user);
-}
-
-function renderStatus(user){
-  const status = user.status;
-  const icon = $('#statusIcon'), title = $('#statusTitle'),
-        text = $('#statusText'), btn = $('#statusAction'), hint = $('#statusHint');
-
-  btn.dataset.action = '';
-  icon.className = 'status-icon ' + status;
-
-  if (status === 'pending'){
-    icon.textContent = '⏳';
-    title.textContent = 'Awaiting Approval';
-    text.innerHTML = 'Your request is still pending review by the K.G.G admin team. You’ll be able to log in once approved.';
-    btn.textContent = 'Check Status Again';
-    hint.style.display = 'block';
-  } else if (status === 'approved'){
-    icon.textContent = '✅';
-    title.textContent = 'Approved!';
-    text.innerHTML = 'Your K.G.G membership has been approved. You can now log in.';
-    btn.textContent = 'Go to Login';
-    btn.dataset.action = 'login';
-    hint.style.display = 'none';
-  } else if (status === 'rejected'){
-    icon.textContent = '❌';
-    title.textContent = 'Request Declined';
-    text.innerHTML = 'Your membership request was not approved. Please contact the K.G.G admin team.';
-    btn.textContent = 'Back to Login';
-    btn.dataset.action = 'login';
-    hint.style.display = 'none';
-  }
-}
-
-$('#statusAction').addEventListener('click', async () => {
-  const btn = $('#statusAction'), action = btn.dataset.action;
-  if (action === 'login'){
-    $('#statusScreen').classList.remove('active');
-    $('#loginPanel').style.display = 'block';
-    $('#li-email').value = statusEmail;
-    return;
-  }
-
-  setLoading(btn, true, 'Checking…');
-  try {
-    const res = await API.checkStatus(statusEmail);
-    renderStatus(res.user);
-  } catch(err){
-    showMsg($('#statusHint'), err.message || 'Could not check status.', 'error');
-  } finally {
-    setLoading(btn, false);
-    if (!btn.dataset.action) btn.textContent = 'Check Status Again';
-  }
-});
-
-/* =====================================================================
-   LOGIN SUBMIT — redirects to members.html on success
-   ===================================================================== */
-$('#loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const msg = $('#loginMsg'), btn = $('#loginBtn');
-  hideMsg(msg);
-
-  const email = $('#li-email').value.trim().toLowerCase();
-  const pass  = $('#li-pass').value;
-  if (!email || !pass) return showMsg(msg, 'Please enter your email and password.');
-
-  setLoading(btn, true, 'Logging in…');
-  try {
-    const res = await API.login(email, pass);
-    showMsg(msg, '✅ Welcome back, ' + (res.user.name || res.user.email) + '!', 'success');
-    setTimeout(() => { window.location.href = 'members.html'; }, 700);
-  } catch(err){
-    if (err.code === 'PENDING' || err.code === 'REJECTED'){
-      showStatusScreen(err.user);
-    } else {
-      showMsg(msg, err.message || 'Login failed.');
-    }
-  } finally {
-    setLoading(btn, false);
-  }
-});
-
-/* =====================================================================
-   ADMIN PANEL
-   ===================================================================== */
-$('#adminLink').addEventListener('click', async e => {
-  e.preventDefault();
-  const pass = prompt('Enter admin passcode:');
-  if (pass !== ADMIN_PASSCODE) { alert('Wrong passcode.'); return; }
-  $('#adminOverlay').classList.add('open');
-  await renderAdminList();
-});
-$('#adminClose').addEventListener('click', () => $('#adminOverlay').classList.remove('open'));
-
-async function renderAdminList(){
-  const users = await API.getAllUsers();
-  const pending = users.filter(u => u.status === 'pending');
-  const list = $('#adminList');
-
-  if (pending.length === 0){
-    list.innerHTML = '<p style="color:var(--muted);font-size:13px">No pending requests. 🎉</p>';
-    return;
-  }
-
-  list.innerHTML = '<ul class="admin-list">' + pending.map(u => `
-    <li class="admin-item">
-      <div class="name">${u.name}</div>
-      <div class="meta">
-        📧 ${u.email}<br>
-        📅 Year: ${u.yearInitiated} &nbsp;·&nbsp; 📍 ${u.location}<br>
-        🍲 Fed by: ${u.feeder}
-        ${u.notes ? '<br>📝 ' + u.notes : ''}
-      </div>
-      <div class="actions">
-        <button class="btn-approve" data-act="approved" data-id="${u.id}">✅ Approve</button>
-        <button class="btn-reject"  data-act="rejected" data-id="${u.id}">❌ Reject</button>
-      </div>
-    </li>
-  `).join('') + '</ul>';
-
-  list.querySelectorAll('button[data-act]').forEach(b => {
-    b.addEventListener('click', async () => {
-      await API.setUserStatus(b.dataset.id, b.dataset.act);
-      await renderAdminList();
+  /* ---------- Reveal on scroll ---------- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); }
     });
-  });
-}
-
-/* =====================================================================
-   INIT
-   ===================================================================== */
-$('#year').textContent = new Date().getFullYear();
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
